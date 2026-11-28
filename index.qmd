@@ -27,7 +27,7 @@ El visón americano (*Neogale vison*) es una mamífero canívoro semiacuático p
 
 ```{r}
 #| label: fig-vison
-#| fig-cap: "Visón americano (*Neogale vison*).Imagen tomada de: Droppelmann, V. (2024, 5 de enero). Visón americano: ¿Qué sabemos sobre los potenciales riesgos sanitarios de esta especie invasora para la fauna silvestre? Facultad de Ciencias Veterinarias, Universidad Austral de Chile. https://veterinaria.uach.cl/riesgos-sanitarios-vison-americano-chile""
+#| fig-cap: "Visón americano (*Neogale vison*).Imagen tomada de: Droppelmann, V. (2024, 5 de enero). Visón americano: ¿Qué sabemos sobre los potenciales riesgos sanitarios de esta especie invasora para la fauna silvestre? Facultad de Ciencias Veterinarias, Universidad Austral de Chile. https://veterinaria.uach.cl/riesgos-sanitarios-vison-americano-chile"
 #| out-width: "70%"
 
 knitr::include_graphics("figures/iconos/neogale_vison.jpg")
