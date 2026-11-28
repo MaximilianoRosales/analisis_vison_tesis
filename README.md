@@ -1,4 +1,4 @@
-# ¿Dónde se encuentra el Visón? Proximidad a centros ganaderos productivos como determinante de la presencia o ausencia de Visón Americano
+# ¿Dónde se encuentra el Visón? Proximidad a centros ganaderos productivos como determinante de la presencia o ausencia de Visón Americano (Neogale vison)
 
 Trabajo final del curso **Visualización de datos medioambientales** (profesora: Sara Acevedo), Magíster en Recursos Naturales, Pontificia Universidad Católica de Chile.
 
@@ -140,4 +140,6 @@ Este proyecto se basa en mi tesis de magíster, que estudia la presencia/ausenci
 | presencia_perro | 7\. Otras especies y contexto | Registro de perros domésticos en la ribera | binaria | NA | registro |
 | presencia_ganado_ribera | 7\. Otras especies y contexto | Registro de ganado (o sus signos) en la ribera | binaria | NA | registro |
 
-## 
+## 5. Resultados del estudio
+
+[https://maximilianorosales.github.io/analisis_vison_tesis/https://maximilianorosales.github.io/analisis_vison_tesis/https://maximilianorosales.github.io/analisis_vison_tesis/](https://maximilianorosales.github.io/analisis_vison_tesis/)
