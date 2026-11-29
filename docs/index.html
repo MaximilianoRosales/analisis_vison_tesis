@@ -141,14 +141,10 @@ div.csl-indent {
   <li><a href="#métodos" id="toc-métodos" class="nav-link" data-scroll-target="#métodos">Métodos</a>
   <ul class="collapse">
   <li><a href="#diseño-de-muestreo" id="toc-diseño-de-muestreo" class="nav-link" data-scroll-target="#diseño-de-muestreo">Diseño de muestreo</a></li>
-  <li><a href="#datos-simulados-1" id="toc-datos-simulados-1" class="nav-link" data-scroll-target="#datos-simulados-1">Datos simulados</a></li>
-  <li><a href="#variables" id="toc-variables" class="nav-link" data-scroll-target="#variables">Variables</a></li>
-  </ul></li>
-  <li><a href="#datos" id="toc-datos" class="nav-link" data-scroll-target="#datos">Datos</a>
-  <ul class="collapse">
+  <li><a href="#datos" id="toc-datos" class="nav-link" data-scroll-target="#datos">Datos</a></li>
   <li><a href="#contenido-de-la-base" id="toc-contenido-de-la-base" class="nav-link" data-scroll-target="#contenido-de-la-base">Contenido de la base</a></li>
   <li><a href="#limpieza-de-datos" id="toc-limpieza-de-datos" class="nav-link" data-scroll-target="#limpieza-de-datos">Limpieza de datos</a></li>
-  <li><a href="#diccionario-de-datos" id="toc-diccionario-de-datos" class="nav-link" data-scroll-target="#diccionario-de-datos">Diccionario de datos</a></li>
+  <li><a href="#diccionario" id="toc-diccionario" class="nav-link" data-scroll-target="#diccionario">Diccionario</a></li>
   </ul></li>
   <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados">Resultados</a>
   <ul class="collapse">
@@ -257,23 +253,10 @@ Figura&nbsp;2: Área de estudio: red hídrica, sitios de muestreo y centros prod
 <h2 class="anchored" data-anchor-id="diseño-de-muestreo">Diseño de muestreo</h2>
 <p>Se registra la presencia o ausencia de visón en sitios ribereños mediante el uso de cámaras trampa</p>
 <!-- TODO: número de sitios, criterio de selección, esfuerzo de muestreo, visitas repetidas. -->
-</section>
-<section id="datos-simulados-1" class="level2">
-<h2 class="anchored" data-anchor-id="datos-simulados-1">Datos simulados</h2>
 <!-- TODO: explicar qué parámetros se simularon (ver data/simulacion/parametros_simulacion.csv) y por qué. -->
 </section>
-<section id="variables" class="level2">
-<h2 class="anchored" data-anchor-id="variables">Variables</h2>
-<ul>
-<li><strong>Variable respuesta:</strong> detección de visón (<code>deteccion</code>), binaria: 1 si se detectó y 0 si no, en cada registro de un sitio y visita.</li>
-<li><strong>Variable predictora principal:</strong> distancia al predio ganadero más cercano, según la hipótesis. Se calcula de dos formas: en línea recta (<code>dist_euc_ganaderia_m</code>) y a lo largo de la red hídrica (<code>dist_rio_ganaderia_m</code>).</li>
-<li><strong>Variables de comparación:</strong> distancias equivalentes a pisciculturas y granjas avícolas, y a cualquier centro productivo (<code>dist_euc_centro_m</code>).</li>
-</ul>
-<p>El detalle de cada variable está en el diccionario de datos del repositorio (<code>documentos/diccionario_datos.csv</code>).</p>
-</section>
-</section>
-<section id="datos" class="level1">
-<h1>Datos</h1>
+<section id="datos" class="level2">
+<h2 class="anchored" data-anchor-id="datos">Datos</h2>
 <p>Flujo de trabajo, desde los datos crudos hasta la tabla analizable:</p>
 <ol type="1">
 <li>Preparación de capas base (<code>00_preparar_capas.R</code>)</li>
@@ -281,6 +264,7 @@ Figura&nbsp;2: Área de estudio: red hídrica, sitios de muestreo y centros prod
 <li>Simulación del muestreo (<code>02_simular_muestreo.R</code>)</li>
 <li>Limpieza de datos (<code>03_limpiar_datos.R</code>)</li>
 </ol>
+</section>
 <section id="contenido-de-la-base" class="level2">
 <h2 class="anchored" data-anchor-id="contenido-de-la-base">Contenido de la base</h2>
 <div class="cell">
@@ -435,8 +419,8 @@ Figura&nbsp;2: Área de estudio: red hídrica, sitios de muestreo y centros prod
 </div>
 </div>
 </section>
-<section id="diccionario-de-datos" class="level2">
-<h2 class="anchored" data-anchor-id="diccionario-de-datos">Diccionario de datos</h2>
+<section id="diccionario" class="level2">
+<h2 class="anchored" data-anchor-id="diccionario">Diccionario</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
