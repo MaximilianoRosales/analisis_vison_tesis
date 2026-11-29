@@ -59,19 +59,9 @@ Se registra la presencia o ausencia de visón en sitios ribereños mediante el u
 
 <!-- TODO: número de sitios, criterio de selección, esfuerzo de muestreo, visitas repetidas. -->
 
-## Datos simulados
-
 <!-- TODO: explicar qué parámetros se simularon (ver data/simulacion/parametros_simulacion.csv) y por qué. -->
 
-## Variables
-
-- **Variable respuesta:** detección de visón (`deteccion`), binaria: 1 si se detectó y 0 si no, en cada registro de un sitio y visita.
-- **Variable predictora principal:** distancia al predio ganadero más cercano, según la hipótesis. Se calcula de dos formas: en línea recta (`dist_euc_ganaderia_m`) y a lo largo de la red hídrica (`dist_rio_ganaderia_m`).
-- **Variables de comparación:** distancias equivalentes a pisciculturas y granjas avícolas, y a cualquier centro productivo (`dist_euc_centro_m`).
-
-El detalle de cada variable está en el diccionario de datos del repositorio (`documentos/diccionario_datos.csv`).
-
-# Datos
+## Datos
 
 Flujo de trabajo, desde los datos crudos hasta la tabla analizable:
 
@@ -108,7 +98,7 @@ kable(limpieza, col.names = c("Paso de limpieza", "Correcciones", "Variables afe
       caption = "Correcciones aplicadas a la planilla cruda.")
 ```
 
-## Diccionario de datos
+## Diccionario
 
 ::: {.callout-note collapse="true"}
 ## Ver el diccionario completo
