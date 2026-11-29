@@ -1,0 +1,5 @@
+parametro,estimador,error_est,z,p_valor
+Ocupación: intercepto,0.158,0.389,0.406,0.685
+Ocupación: distancia a ganadería (estandarizada),-1.057,0.425,-2.49,0.013
+Detección: intercepto,0.121,0.295,0.411,0.681
+Detección: días de cámara (estandarizados),-0.004,0.366,-0.011,0.992
