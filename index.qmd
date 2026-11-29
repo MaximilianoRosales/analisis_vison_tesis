@@ -1,6 +1,5 @@
 ---
-title: "¿Dónde se encuentra el Visón? Proximidad a centros ganaderos productivos como determinante de la presencia o ausencia de Visón Americano (Neogale vison)"
-subtitle: "Modelo de ocupación, detección y distancia a centros productivos"
+title: "¿Dónde se encuentra el Visón? Asociación entre la proximidad a predios ganaderos y la ocupación del Visón Americano (Neogale vison)"
 author: "Maximiliano Rosales Vergara"
 lang: es
 toc: true
@@ -21,7 +20,7 @@ bibliography: references.bib
 
 # Introducción
 
-Diversos estudios sobre especies invasoras en la Patagonia han identificado que diferentes centros productivos agrícolas y pecuarios brindan recursos clave que favorecen la presencia del visón americano (*Neogale vison)* en los ríos próximos a estos centros (@failla2019; @lópez2023), planteando serios problemas para la conservación de fauna, generando, además, pérdidas económicas para productores rurales (@lópez2023). Estudiar cómo las características del paisaje, y, en este caso, la distancia a centros productivos, condicionan la presencia o ausencia del visón es fundamental para identificar zonas de alto riesgo y para diseñar estrategias de control eficientes que prevengan su expansión a otras cuencas hidrográficas.
+Diversos estudios sobre especies invasoras en la Patagonia han identificado que diferentes centros productivos agrícolas y pecuarios brindan recursos clave que favorecen la presencia del visón americano (*Neogale vison)* en los ríos próximos a estos centros [@failla2019; @lópez2023], planteando serios problemas para la conservación de fauna, generando, además, pérdidas económicas para productores rurales [@lópez2023]. Estudiar cómo las características del paisaje, y, en este caso, la distancia a centros productivos, condicionan la presencia o ausencia del visón es fundamental para identificar zonas de alto riesgo y para diseñar estrategias de control eficientes que prevengan su expansión a otras cuencas hidrográficas.
 
 El visón americano (*Neogale vison*) es una mamífero canívoro semiacuático perteneciente a la familia Mustelidae, originario de América del Norte [@failla2019], introducido en Chile en la década de 1930 para la producción de pieles [@mora2018]. Su ámbito de hogar depende de una interfaz agua-tierra, movilizándose dentro de los primeros 50 metros desde orillas de ríos, lagos, arroyos y costas, con territorialidades que varían entre 1.5 y 1.8 km a lo largo de los cuerpos de agua [@mora2018; @fasola2014]. Presenta una plasticidad ecológica elevada, siendo capaz de establecerse tanto en biomas de bosques templados, estepas, ambientes dulceacuícolas y marinos [@failla2019]. Al ser un depredador generalista con una variada composición de dieta, alimentándose de pequeños mamíferos, aves, peces, crustáceos, anfibios, reptiles e insectos [@failla2019; @fasola2014], genera grandes presiones sobre poblaciones vulnerables, sobreponiendo su nicho trófico y compitiendo por espacio con especies nativas, como el Huillín (*Lontra provocax*), además de actual como vector transmisor de enfermedades de animales domésticos hacia fauna silvestre nativa [@goicolea2023; @lópez2023].
 
@@ -38,12 +37,12 @@ La Región de la Araucanía representa el límite norte de su distribución, por
 ## Preguntas de investigación
 
 1.  ¿Dónde se encuentra el visón americano en el área de estudio?
-2.  ¿Afecta la distancia a los centros productivos ganaderos la detección del visón en las cámaras trampa?
-3.  Si la afecta, ¿de qué manera?
+2.  ¿Cómo se relaciona la distancia al predio ganadero más cercano con la probabilidad de ocupación del visón americano, una vez considerada la probabilidad de detección de las cámaras trampa?
+3.  Si existe una relación, ¿en qué sentido y con qué magnitud?
 
 ## Hipótesis
 
-A menor distancia a centros productivos ganaderos, mayor probabilidad de detección del visón americano.
+A menor distancia al predio ganadero más cercano, mayor probabilidad de ocupación del visón americano.
 
 # Área de estudio
 
@@ -55,11 +54,33 @@ El estudio se ubica desde las proximidades del Lago Villarrica hasta la cordille
 
 ## Diseño de muestreo
 
-Se registra la presencia o ausencia de visón en sitios ribereños mediante el uso de cámaras trampa
+Se registra la presencia o ausencia de visón en sitios ribereños mediante el uso de cámaras trampa.
 
-<!-- TODO: número de sitios, criterio de selección, esfuerzo de muestreo, visitas repetidas. -->
+El diseño se simuló como un ensayo del muestreo de la tesis:
 
-<!-- TODO: explicar qué parámetros se simularon (ver data/simulacion/parametros_simulacion.csv) y por qué. -->
+- **50 sitios** ubicados sobre la red hídrica del área de estudio, separados por al menos 4 km. Se reservaron cupos mínimos de 6 sitios en cada uno de los ríos Toltén, Pucón, Trancura y Liucura, y el resto se repartió al azar en proporción a la longitud de cada cauce.
+- **Una cámara trampa por sitio**, en la ribera, activa durante unos tres meses, y **un transecto de 3 km** de ribera por sitio (1,5 km aguas arriba y 1,5 km aguas abajo).
+- **Cuatro visitas** por sitio en una temporada (noviembre de 2026 a febrero de 2027), separadas por unos 30 días.
+- Además de las cámaras, la base simulada incluye **huellas, fecas y avistamientos** en cada visita, por lo que cada fila es un registro de sitio × visita × método (50 × 4 × 4 = 800 registros).
+
+<!-- TODO: confirmar con tu profesor guía que este diseño coincide con el que planeas en terreno (número de sitios, separación, duración de las cámaras y si se usarán los otros métodos). -->
+
+## Datos simulados
+
+Como todavía no hay datos de terreno, la presencia del visón se simuló con un **modelo de ocupación de parámetros conocidos**. La ocupación de cada sitio depende de la cercanía a centros productivos (medida a lo largo de la red hídrica) y de características de la ribera, así se puede comprobar si el análisis recupera lo que se simuló. La @tbl-parametros muestra esos parámetros. En esta simulación, el predictor con mayor efecto sobre la ocupación es la cercanía a pisciculturas.
+
+La detección es imperfecta y depende del método. En las cámaras trampa aumenta con los días de funcionamiento; en huellas y fecas depende del sustrato, la lluvia, el nivel del río y la experiencia del observador; y los avistamientos tienen una probabilidad baja y constante. Se incluyeron falsos positivos de baja frecuencia en huellas y fecas. Por último, la planilla se "ensució" con errores típicos de digitación, para ensayar el proceso de limpieza descrito más abajo.
+
+```{r}
+#| label: tbl-parametros
+#| tbl-cap: "Parámetros verdaderos de la ocupación simulada. Escala logit; los predictores están estandarizados y la cercanía es el negativo del logaritmo de la distancia por el río."
+
+library(readr)
+library(knitr)
+
+parametros <- read_csv("data/simulacion/parametros_simulacion.csv", show_col_types = FALSE)
+kable(parametros[, c("parametro", "valor")], col.names = c("Parámetro", "Valor verdadero"))
+```
 
 ## Datos
 
@@ -112,49 +133,112 @@ kable(dicc[, c("variable", "categoria", "descripcion", "tipo", "unidad", "nivel"
 
 También está disponible como archivo: [`documentos/diccionario_datos.csv`](https://github.com/MaximilianoRosales/analisis_vison_tesis/blob/main/documentos/diccionario_datos.csv).
 
+## Análisis
+
+Para evaluar la hipótesis se usan solo los registros de **cámaras trampa**, que no tienen falsos positivos en la simulación. La visita de instalación y las fallas totales de cámara no tienen dato, así que cada sitio aporta hasta tres visitas útiles.
+
+Se ajustó un **modelo de ocupación de una temporada** con el paquete `unmarked` de R. El modelo estima dos probabilidades: la ocupación del sitio (ψ), que depende de la distancia al predio ganadero más cercano (en línea recta, en km y estandarizada), y la detección en cada visita (p), que depende de los días de funcionamiento de la cámara. Se compararon con AIC un modelo de ocupación constante y uno con la distancia.
+
+El modelo supone que el estado del sitio (ocupado o no) no cambia entre visitas, que los sitios son independientes entre sí y que no hay falsos positivos.
+
+<!-- TODO: agregar la referencia del modelo de ocupación en Zotero (por ejemplo, MacKenzie et al. 2002) y citarla aquí. -->
+
+<!-- TODO: justificar por qué se eligió solo la distancia a ganadería como covariable de ocupación. -->
+
 # Resultados
 
 ## Detección de cámaras trampa de visón americano
 
-![](figures/mapa_deteccion.png){#fig-deteccion}
+La @fig-deteccion muestra, para cada cámara trampa, si registró visón. En 24 de los 50 sitios (48 %) la cámara registró al menos una detección.
+
+![Detección de visón en cámaras trampa. Cada punto es una cámara; el ícono de visón marca las que registraron al menos una detección.](figures/mapa_deteccion.png){#fig-deteccion fig-alt="Mapa del área de estudio con las cámaras trampa; las cámaras con detección de visón están marcadas con un ícono de visón y las demás en rojo"}
 
 ## Exploración de los datos
 
 Las tablas con el tamaño de la base y los registros por método están en la sección *Datos*. La @fig-metodos muestra el porcentaje de registros con detección según el método de muestreo.
 
-![Porcentaje de registros con detección de visón, por método. Datos simulados.](figures/detecciones_metodo.png){#fig-metodos fig-alt="Gráfico de barras con el porcentaje de detección de visón por método: cámara trampa, huellas, fecas y avistamiento"}
+![Porcentaje de registros con detección de visón, por método.](figures/detecciones_metodo.png){#fig-metodos fig-alt="Gráfico de puntos con intervalos de confianza del porcentaje de registros con detección de visón por método: cámara trampa, huellas, fecas y avistamiento"}
 
-<!-- TODO: interpretar la figura cuando la hayas revisado (qué método detecta más, y por qué podría ser en la simulación). -->
+La detección fue mayor en las cámaras trampa (28,5 %; 41 de 144 registros) y en las huellas (26 %; 52 de 200), seguidas de las fecas (20,5 %; 41 de 200). Los avistamientos casi no detectaron visón (5 %; 10 de 200). Los intervalos de confianza de cámaras, huellas y fecas se solapan, así que solo el avistamiento se distingue claramente de los demás. Estas diferencias reflejan los parámetros de detección fijados en la simulación, por ejemplo la probabilidad baja de los avistamientos, y no una propiedad real de los métodos.
+
+<!-- Cifras tomadas de data/resultados/detecciones_metodo.csv; actualizar si se vuelve a simular. -->
 
 ## Presencia de visón y distancia a centros productivos
 
-Para evaluar la hipótesis se usan solo los registros de **cámaras trampa**. Cada sitio se clasifica según haya tenido o no alguna detección de visón, y se compara con la distancia en línea recta al predio ganadero más cercano.
+Para evaluar la hipótesis se usan solo los registros de **cámaras trampa**.
 
-![Detección en cámaras trampa según distancia al predio ganadero más cercano. Cada punto es un sitio.](figures/ocupacion_ganaderia.png){#fig-ocupacion fig-alt="Gráfico de puntos con la detección en cámaras trampa (sí o no) frente a la distancia a ganadería en kilómetros, con una curva de regresión logística"}
+### Exploración: detección según distancia
 
-La @fig-ocupacion muestra la relación observada. Como exploración, se ajustó una regresión logística simple, con la detección en cámaras como respuesta y la distancia (en km) como predictora.
+Primero se clasifica cada sitio según haya tenido o no alguna detección de visón, y se compara con la distancia en línea recta al predio ganadero más cercano (@fig-distancia). Como exploración, se ajustó una regresión logística simple (@tbl-logistica).
+
+![Detección en cámaras trampa según distancia al predio ganadero más cercano. Cada punto es un sitio; la curva es una regresión logística simple. Datos simulados.](figures/deteccion_distancia_ganaderia.png){#fig-distancia fig-alt="Gráfico de puntos con la detección en cámaras trampa (sí o no) de cada sitio frente a la distancia a ganadería en kilómetros, con una curva de regresión logística y su banda de confianza"}
 
 ```{r}
+#| label: tbl-logistica
+#| tbl-cap: "Regresión logística simple. La razón de odds del término de distancia es por cada km adicional."
+
 library(readr)
 library(knitr)
 
 modelo <- read_csv("data/resultados/modelo_ganaderia.csv", show_col_types = FALSE)
 kable(modelo[, c("termino", "estimador", "error_est", "p_valor", "razon_odds", "or_ic_inf", "or_ic_sup")],
-      col.names = c("Término", "Estimador", "Error est.", "p", "Razón de odds", "IC inf.", "IC sup."),
-      caption = "Regresión logística simple (datos simulados). La razón de odds del término de distancia es por cada km adicional.")
+      col.names = c("Término", "Estimador", "Error est.", "p", "Razón de odds", "IC inf.", "IC sup."))
 ```
 
-::: callout-warning
-## Cómo leer este resultado
+Cada kilómetro adicional de distancia al predio ganadero más cercano se asocia con una reducción de cerca de 33 % en las odds de detectar visón en las cámaras de un sitio (razón de odds = 0,67; IC 95 %: 0,49 a 0,90; p = 0,009). Las distancias en la base van de 0,3 a 9,9 km, con un promedio de 4,0 km.
 
-Es un análisis exploratorio con datos simulados. Además, la detección no equivale a presencia: un visón puede estar y no ser detectado. Con visitas repetidas, un modelo de ocupación permitiría separar ambas probabilidades.
-:::
+### Modelo de ocupación
 
-<!-- TODO: interpretar el sentido y la magnitud de la relación cuando hayas revisado la figura y la tabla. -->
+La detección simple mezcla dos cosas: que el visón esté en el sitio y que la cámara lo registre. El modelo de ocupación las separa con las visitas repetidas de cada cámara. Estima la **probabilidad de ocupación** del sitio (ψ) y la **probabilidad de detección** en cada visita (p), esta última en función de los días de funcionamiento de la cámara. La hipótesis se evalúa sobre ψ, según la distancia al predio ganadero más cercano.
+
+Se compararon dos modelos con AIC: ocupación constante y ocupación dependiente de la distancia (@tbl-aic). La @fig-ocupacion muestra la ocupación predicha y @tbl-coef los coeficientes del modelo con distancia.
+
+![Probabilidad de ocupación de visón (ψ) predicha según la distancia al predio ganadero más cercano. La línea es la estimación y la banda, el intervalo de confianza 95%.](figures/ocupacion_ganaderia.png){#fig-ocupacion fig-alt="Gráfico de líneas con la probabilidad de ocupación predicha, de 0 a 100 por ciento, frente a la distancia al predio ganadero más cercano en kilómetros, con una banda de intervalo de confianza"}
+
+```{r}
+#| label: tbl-aic
+#| tbl-cap: "Comparación de modelos de ocupación con AIC (datos simulados). Menor AIC indica mejor ajuste."
+
+aic <- read_csv("data/resultados/modelo_ocupacion_aic.csv", show_col_types = FALSE)
+kable(aic, col.names = c("Modelo", "Parámetros", "AIC", "Δ AIC", "Peso AIC"))
+```
+
+```{r}
+#| label: tbl-coef
+#| tbl-cap: "Coeficientes del modelo de ocupación con distancia. Escala logit; la distancia está estandarizada, por lo que el efecto es por cada desviación estándar."
+
+coef_occ <- read_csv("data/resultados/modelo_ocupacion_coef.csv", show_col_types = FALSE)
+kable(coef_occ, col.names = c("Parámetro", "Estimador", "Error est.", "z", "p"))
+```
+
+El modelo que incluye la distancia se ajustó claramente mejor que el de ocupación constante (Δ AIC = 6,4; peso de AIC = 0,96). La ocupación disminuye al aumentar la distancia al predio ganadero (coeficiente = −1,06 en escala logit por desviación estándar; error estándar = 0,43; p = 0,013). Por cada 2,4 km adicionales, que equivalen a una desviación estándar, las odds de ocupación se reducen a cerca de un tercio (razón de odds ≈ 0,35; IC 95 % aproximado: 0,15 a 0,80).
+
+Para un sitio a la distancia promedio, la ocupación estimada es de cerca de 54 %, y la probabilidad de detectar al visón en una visita, si el sitio está ocupado, de cerca de 53 %. Los días de funcionamiento de la cámara no mostraron relación con la detección en esta base (p = 0,99). Con 50 sitios la incertidumbre es considerable, como muestra la banda de confianza de la @fig-ocupacion.
+
+<!-- Cifras tomadas de data/resultados/modelo_ocupacion_aic.csv, modelo_ocupacion_coef.csv y modelo_ganaderia.csv; actualizar si se vuelve a simular o a ajustar. -->
 
 # Discusión y próximos pasos
 
-<!-- TODO: limitaciones del diseño y de la simulación; plan de campaña de terreno. -->
+## Interpretación
+
+Los resultados van en el sentido de la hipótesis: los sitios más cercanos a predios ganaderos tuvieron más detecciones y una mayor probabilidad de ocupación estimada. El modelo de ocupación permite afirmar algo más que la regresión exploratoria: la relación aparece sobre la ocupación del sitio y no solo sobre la detección, porque el modelo ya considera que la cámara puede no registrar a un visón presente.
+
+Dos precauciones. Primero, es una asociación en datos simulados y no demuestra que la ganadería cause la presencia del visón. Segundo, el efecto estimado no es directamente comparable con el parámetro verdadero de la simulación, que usa la distancia por el río en escala logarítmica y varios predictores a la vez. Como el predictor con mayor efecto simulado es la cercanía a pisciculturas, es posible que la distancia a ganadería esté reflejando en parte esa y otras variables correlacionadas. Probar esto requiere agregar covariables al modelo, y es una extensión natural del trabajo.
+
+## Limitaciones
+
+- **Los datos son simulados.** Los resultados dependen de los parámetros elegidos y no son hallazgos ecológicos.
+- **Tamaño de muestra pequeño.** Con 50 sitios y como máximo tres visitas útiles por cámara, las estimaciones de ocupación y detección tienen mucha incertidumbre.
+- **El modelo es simple.** Incluye solo la distancia a ganadería. Si otras variables, como la cercanía a pisciculturas, se relacionan con la ocupación y también con la distancia a ganadería, el efecto estimado puede reflejarlas y no ser propio de la ganadería.
+- **La distancia se midió en línea recta,** mientras que el visón se mueve por la ribera. La distancia por el río puede describir mejor su ocupación.
+- **Supuestos del modelo:** cierre del estado del sitio durante la temporada e independencia entre sitios.
+
+## Próximos pasos
+
+- Repetir el análisis con datos de terreno, con el mismo flujo de trabajo reproducible.
+- Probar otras covariables de ocupación y la distancia por el río, y comparar modelos.
+- Elaborar un mapa de ocupación predicha para responder dónde se encuentra el visón.
+- Comparar la ocupación estimada con el estado verdadero de los sitios simulados, para validar el modelo.
 
 # Reproducibilidad
 

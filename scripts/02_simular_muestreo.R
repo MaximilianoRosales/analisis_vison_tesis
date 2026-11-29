@@ -20,7 +20,7 @@
 # producir el archivo crudo que limpia 03_limpiar_datos.R.
 #
 # Entradas : data/intermedio/capas_base.gpkg, data/raw/centros_productivos.csv,
-#            data/raw/espacial/poblados_referencia.csv, docs/diccionario_datos.csv
+#            data/raw/espacial/poblados_referencia.csv, documentos/diccionario_datos.csv
 # Salidas  : data/raw/vison_muestreo_raw.csv
 #            data/intermedio/diseno_muestreo.gpkg (sitios, transectos)
 #            data/simulacion/estado_real_sitios.csv
@@ -68,7 +68,7 @@ poblados <- read_csv("data/raw/espacial/poblados_referencia.csv", show_col_types
   st_as_sf(coords = c("lon", "lat"), crs = 4326) |>
   st_transform(crs_utm)
 
-dicc <- read_csv("docs/diccionario_datos.csv", show_col_types = FALSE)
+dicc <- read_csv("documentos/diccionario_datos.csv", show_col_types = FALSE)
 
 normalizar <- function(x) {
   tolower(stringi::stri_trans_general(x, "Latin-ASCII"))

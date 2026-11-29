@@ -3,7 +3,7 @@
 # Limpia la planilla cruda de terreno y produce la tabla única analizable.
 #
 # Entrada : data/raw/vison_muestreo_raw.csv   (";" y coma decimal, como Excel CL)
-#           docs/diccionario_datos.csv        (nombres, tipos, rangos, categorías)
+#           documentos/diccionario_datos.csv        (nombres, tipos, rangos, categorías)
 # Salidas : data/clean/vison_muestreo_limpio.csv  (tabla única, "," y punto decimal)
 #           data/clean/vison_muestreo_limpio.rds  (misma tabla con tipos de R)
 #           data/clean/registro_limpieza.csv      (qué se corrigió y cuántas veces)

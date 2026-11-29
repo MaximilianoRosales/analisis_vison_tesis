@@ -85,7 +85,11 @@ aic <- fitList("Ocupación constante" = m_nulo,
   modSel() |>
   (\(x) x@Full)() |>
   as_tibble(rownames = "modelo") |>
-  select(modelo, nPars, AIC, delta, AICwt)
+  mutate(modelo = recode(modelo,
+                         "1" = "Ocupación constante",
+                         "2" = "Ocupación ~ distancia a ganadería")) |>
+  select(modelo, nPars, AIC, delta, AICwt) |>
+  mutate(across(where(is.numeric), \(x) round(x, 3)))
 write_csv(aic, "data/resultados/modelo_ocupacion_aic.csv")
 
 # Coeficientes del modelo con distancia (escala logit)
