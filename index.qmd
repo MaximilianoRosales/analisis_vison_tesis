@@ -140,9 +140,9 @@ Las tablas con el tamaño de la base y los registros por método están en la se
 
 Para evaluar la hipótesis se usan solo los registros de **cámaras trampa**. Cada sitio se clasifica según haya tenido o no alguna detección de visón, y se compara con la distancia en línea recta al predio ganadero más cercano.
 
-![Detección en cámaras trampa según distancia al predio ganadero más cercano. Cada punto es un sitio. Datos simulados.](figures/deteccion_distancia_ganaderia.png){#fig-distancia fig-alt="Gráfico de puntos con la detección en cámaras trampa (sí o no) frente a la distancia a ganadería en kilómetros, con una curva de regresión logística"}
+![Detección en cámaras trampa según distancia al predio ganadero más cercano. Cada punto es un sitio.](figures/ocupacion_ganaderia.png){#fig-ocupacion fig-alt="Gráfico de puntos con la detección en cámaras trampa (sí o no) frente a la distancia a ganadería en kilómetros, con una curva de regresión logística"}
 
-La @fig-distancia muestra la relación observada. Como exploración, se ajustó una regresión logística simple, con la detección en cámaras como respuesta y la distancia (en km) como predictora.
+La @fig-ocupacion muestra la relación observada. Como exploración, se ajustó una regresión logística simple, con la detección en cámaras como respuesta y la distancia (en km) como predictora.
 
 ```{r}
 library(readr)
