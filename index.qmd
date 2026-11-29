@@ -23,18 +23,17 @@ bibliography: references.bib
 
 Diversos estudios sobre especies invasoras en la Patagonia han identificado que diferentes centros productivos agrícolas y pecuarios brindan recursos clave que favorecen la presencia del visón americano (*Neogale vison)* en los ríos próximos a estos centros (@failla2019; @lópez2023), planteando serios problemas para la conservación de fauna, generando, además, pérdidas económicas para productores rurales (@lópez2023). Estudiar cómo las características del paisaje, y, en este caso, la distancia a centros productivos, condicionan la presencia o ausencia del visón es fundamental para identificar zonas de alto riesgo y para diseñar estrategias de control eficientes que prevengan su expansión a otras cuencas hidrográficas.
 
-El visón americano (*Neogale vison*) es una mamífero canívoro semiacuático perteneciente a la familia Mustelidae, originario de América del Norte [@failla2019], introducido en Chile en la década de 1930 para la producción de pieles [@mora2018]. Su ámbito de hogar depende de una interfaz agua-tierra, movilizándose dentro de los primeros 50 metros desde orillas de ríos, lagos, arroyos y costas, con territorialidades que varían entre 1.5 y 1.8 km [@mora2018; @fasola2014] . Presenta una plasticidad ecológica elevada, siendo capaz de establecerse tanto en biomas de bosques templados, estepas, ambientes dulceacuícolas y marinos [@failla2019]. Al ser un depredador generalista con una variada composición de dieta, alimentándose de pequeños mamíferos, aves, peces, crustáceos, anfibios, reptiles e insectos [@failla2019; @fasola2014], genera grandes presiones sobre poblaciones vulnerables, sobreponiendo su nicho trófico y compitiendo por espacio con especies nativas, como el Huillín (*Lontra provocax*), además de actual como vector transmisiónde enfermedades de animales domésticos hacia faina silvestre nativa [@goicolea2023; @lópez2023].
+El visón americano (*Neogale vison*) es una mamífero canívoro semiacuático perteneciente a la familia Mustelidae, originario de América del Norte [@failla2019], introducido en Chile en la década de 1930 para la producción de pieles [@mora2018]. Su ámbito de hogar depende de una interfaz agua-tierra, movilizándose dentro de los primeros 50 metros desde orillas de ríos, lagos, arroyos y costas, con territorialidades que varían entre 1.5 y 1.8 km a lo largo de los cuerpos de agua [@mora2018; @fasola2014]. Presenta una plasticidad ecológica elevada, siendo capaz de establecerse tanto en biomas de bosques templados, estepas, ambientes dulceacuícolas y marinos [@failla2019]. Al ser un depredador generalista con una variada composición de dieta, alimentándose de pequeños mamíferos, aves, peces, crustáceos, anfibios, reptiles e insectos [@failla2019; @fasola2014], genera grandes presiones sobre poblaciones vulnerables, sobreponiendo su nicho trófico y compitiendo por espacio con especies nativas, como el Huillín (*Lontra provocax*), además de actual como vector transmisor de enfermedades de animales domésticos hacia fauna silvestre nativa [@goicolea2023; @lópez2023].
 
 ```{r}
 #| label: fig-vison
-#| fig-cap: "Visón americano (*Neogale vison*).Imagen tomada de: Droppelmann, V. (2024, 5 de enero). Visón americano: ¿Qué sabemos sobre los potenciales riesgos sanitarios de esta especie invasora para la fauna silvestre? Facultad de Ciencias Veterinarias, Universidad Austral de Chile. https://veterinaria.uach.cl/riesgos-sanitarios-vison-americano-chile"
+#| fig-cap: "Visón americano (*Neogale vison*). Imagen tomada de: Droppelmann, V. (2024, 5 de enero). Visón americano: ¿Qué sabemos sobre los potenciales riesgos sanitarios de esta especie invasora para la fauna silvestre? Facultad de Ciencias Veterinarias, Universidad Austral de Chile. https://veterinaria.uach.cl/riesgos-sanitarios-vison-americano-chile"
 #| out-width: "70%"
 
 knitr::include_graphics("figures/iconos/neogale_vison.jpg")
 ```
 
-\
-La Región de la Araucanía representa el límite norte de su distribución, por lo que estudiar sus poblaciones en este borde de expación es clave oara entender sus disnámicas de colonización, y así establecer herramientas y protocolos que eviten su avance hacia cuencas de más al centro del país. [@vergara2014]
+La Región de la Araucanía representa el límite norte de su distribución, por lo que estudiar sus poblaciones en este borde de expanción es clave para entender sus dinámicas de colonización, para así establecer herramientas y protocolos que eviten su avance hacia cuencas de más al centro del país. [@vergara2014]
 
 ## Preguntas de investigación
 
@@ -56,7 +55,7 @@ El estudio se ubica desde las proximidades del Lago Villarrica hasta la cordille
 
 ## Diseño de muestreo
 
-Se registra la presencia o ausencia de visón en sitios ribereños mediante cuatro métodos de detección: huellas, fecas, cámaras trampa y avistamiento.
+Se registra la presencia o ausencia de visón en sitios ribereños mediante el uso de cámaras trampa
 
 <!-- TODO: número de sitios, criterio de selección, esfuerzo de muestreo, visitas repetidas. -->
 
@@ -125,9 +124,91 @@ También está disponible como archivo: [`documentos/diccionario_datos.csv`](htt
 
 # Resultados (ilustrativos)
 
-::: callout-note
-Esta sección usa datos simulados. Sirve para mostrar cómo se presentarán los resultados cuando existan datos reales.
-:::
+## Detección de visón americano
+
+```{r}
+library(tidyverse)   # readr, dplyr, ggplot2
+library(sf)          # datos espaciales
+library(ggimage)
+#| label: fig-mapa-deteccion
+#| fig-width: 7
+#| fig-height: 6
+#| mesagge: false
+ruta_tabla <- "data/clean/vison_muestreo_limpio.csv"
+ruta_gpkg  <- "data/clean/vison_espacial.gpkg"
+crs_utm    <- 32719
+
+vison <- read_csv(ruta_tabla, show_col_types = FALSE)
+
+camaras_visitas <- vison |>
+  filter(metodo == "camara_trampa")
+
+camaras <- camaras_visitas |>
+  group_by(id_camara, id_sitio, comuna, rio, utm_este, utm_norte) |>
+  summarise(
+    visitas_con_dato = sum(!is.na(deteccion)),
+    n_detecciones    = sum(deteccion, na.rm = TRUE),
+    dias_operativos  = sum(dias_camara, na.rm = TRUE),
+    n_fallas         = sum(estado_camara %in% c("falla_parcial", "falla_total")),
+    .groups = "drop"
+  ) |>
+  mutate(
+    resultado = if_else(n_detecciones > 0, "Visón detectado", "Sin detección"),
+    resultado = factor(resultado, levels = c("Visón detectado", "Sin detección"))
+  )
+camaras_sf <- camaras |>
+  st_as_sf(coords = c("utm_este", "utm_norte"), crs = crs_utm, remove = FALSE)
+
+area    <- st_read(ruta_gpkg, layer = "area_estudio", quiet = TRUE)
+comunas <- st_read(ruta_gpkg, layer = "comunas",      quiet = TRUE)
+lagos   <- st_read(ruta_gpkg, layer = "lagos",        quiet = TRUE)
+rios    <- st_read(ruta_gpkg, layer = "rios",         quiet = TRUE) |>
+  filter(en_area)   # solo los tramos dentro del área de estudio
+
+detectadas <- camaras |>
+  filter(resultado == "Visón detectado") |>
+  mutate(icono = "figures/iconos/vison.png")
+
+# Etiquetas: un punto dentro de cada polígono
+etiq_comunas <- comunas |> st_point_on_surface()
+etiq_lago    <- lagos |>
+  filter(nombre_lago == "Lago Villarrica") |>
+  st_point_on_surface()
+
+colores_resultado <- c("Visón detectado" = "green", "Sin detección" = "#C0392B")
+
+mapa_camaras <- ggplot() +
+  geom_sf(data = comunas, fill = "grey97", colour = "grey60", linewidth = 0.4) +
+  geom_sf(data = rios, aes(linewidth = strahler), colour = "#5DADE2",
+          show.legend = FALSE) +
+  scale_linewidth(range = c(0.15, 1)) +
+  geom_sf(data = lagos, fill = "#AED6F1", colour = "#5DADE2", linewidth = 0.2) +
+  geom_sf(data = area, fill = NA, colour = "grey20", linewidth = 0.6) +
+  geom_sf(data = camaras_sf, aes(fill = resultado),
+          shape = 21, size = 2.8, colour = "white", stroke = 0.6) +
+  geom_image(data = detectadas,
+             aes(x = utm_este, y = utm_norte, image = icono),
+             size = 0.045) +
+  scale_fill_manual(values = colores_resultado, name = "Cámara trampa") +
+  geom_sf_text(data = etiq_comunas, aes(label = toupper(comuna)),
+               size = 3.2, colour = "grey35", fontface = "bold") +
+  geom_sf_text(data = etiq_lago, aes(label = nombre_lago),
+               size = 3, colour = "#1F618D", fontface = "italic") +
+  coord_sf(crs = crs_utm, datum = 4326, expand = FALSE) +
+  labs(
+    title = "Detección de visón en cámaras trampa",
+    caption = "Fuente: https://github.com/MaximilianoRosales",
+    x = NULL, y = NULL
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    legend.position = "bottom",
+    panel.grid = element_line(colour = "grey90", linewidth = 0.2),
+    plot.title = element_text(face = "bold")
+  )
+
+mapa_camaras
+```
 
 ## Exploración de los datos
 
