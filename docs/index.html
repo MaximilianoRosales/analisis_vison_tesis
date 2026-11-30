@@ -1267,14 +1267,27 @@ Figura&nbsp;3: Detección de visón en cámaras trampa. Cada punto es una cámar
 </section>
 <section id="exploración-de-los-datos" class="level2">
 <h2 class="anchored" data-anchor-id="exploración-de-los-datos">Exploración de los datos</h2>
-<p>Las tablas con el tamaño de la base y los registros por método están en la sección <em>Datos</em>. La <a href="#fig-metodos" class="quarto-xref">Figura&nbsp;4</a> muestra el porcentaje de registros con detección según el método de muestreo.</p>
+<p>Primero se muestran todos los registros de la base (@fig-heatmap). Cada celda es un registro de un sitio en una visita, y los sitios están ordenados desde el más cercano al más lejano de un predio ganadero. Cada una de las columnas representan el número de visitas. Para el caso de Cámaras trampa, la primera visita corresponde a la instalación, por lo que no se registraron datos. Cada fila representa un sitio.</p>
+<div id="fig-heatmap" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Mapa de calor con cuatro paneles, uno por método de detección: cámara trampa, huellas, fecas y avistamiento">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-heatmap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/heatmap_deteccion.png" id="fig-heatmap" class="img-fluid figure-img" alt="Mapa de calor con cuatro paneles, uno por método de detección: cámara trampa, huellas, fecas y avistamiento">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-heatmap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4
+</figcaption>
+</figure>
+</div>
+<p><br>
+</p>
+<p>Las tablas con el tamaño de la base y los registros por método están en la sección <em>Datos</em>. La <a href="#fig-metodos" class="quarto-xref">Figura&nbsp;5</a> muestra el porcentaje de registros con detección según el método de muestreo.</p>
 <div id="fig-metodos" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de puntos con intervalos de confianza del porcentaje de registros con detección de visón por método: cámara trampa, huellas, fecas y avistamiento">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-metodos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/detecciones_metodo.png" class="img-fluid figure-img" alt="Gráfico de puntos con intervalos de confianza del porcentaje de registros con detección de visón por método: cámara trampa, huellas, fecas y avistamiento">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-metodos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;4: Porcentaje de registros con detección de visón, por método.
+Figura&nbsp;5: Porcentaje de registros con detección de visón, por método.
 </figcaption>
 </figure>
 </div>
@@ -1283,17 +1296,17 @@ Figura&nbsp;4: Porcentaje de registros con detección de visón, por método.
 </section>
 <section id="presencia-de-visón-y-distancia-a-centros-productivos" class="level2">
 <h2 class="anchored" data-anchor-id="presencia-de-visón-y-distancia-a-centros-productivos">Presencia de visón y distancia a centros productivos</h2>
-<p>Para evaluar la hipótesis se usan solo los registros de <strong>cámaras trampa</strong>.</p>
+<p>Para evaluar la hipótesis se usan solo los registros de cámaras trampa, detección de fecas, recolección de fecas, y avistamientos.</p>
 <section id="exploración-detección-según-distancia" class="level3">
 <h3 class="anchored" data-anchor-id="exploración-detección-según-distancia">Exploración: detección según distancia</h3>
-<p>Primero se clasifica cada sitio según haya tenido o no alguna detección de visón, y se compara con la distancia en línea recta al predio ganadero más cercano (<a href="#fig-distancia" class="quarto-xref">Figura&nbsp;5</a>). Como exploración, se ajustó una regresión logística simple (<a href="#tbl-logistica" class="quarto-xref">Tabla&nbsp;2</a>).</p>
+<p>Primero se clasifica cada sitio según haya tenido o no alguna detección de visón, y se compara con la distancia en línea recta al predio ganadero más cercano (<a href="#fig-distancia" class="quarto-xref">Figura&nbsp;6</a>). Como exploración, se ajustó una regresión logística simple (<a href="#tbl-logistica" class="quarto-xref">Tabla&nbsp;2</a>).</p>
 <div id="fig-distancia" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de puntos con la detección en cámaras trampa (sí o no) de cada sitio frente a la distancia a ganadería en kilómetros, con una curva de regresión logística y su banda de confianza">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-distancia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/deteccion_distancia_ganaderia.png" class="img-fluid figure-img" alt="Gráfico de puntos con la detección en cámaras trampa (sí o no) de cada sitio frente a la distancia a ganadería en kilómetros, con una curva de regresión logística y su banda de confianza">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-distancia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;5: Detección en cámaras trampa según distancia al predio ganadero más cercano. Cada punto es un sitio; la curva es una regresión logística simple. Datos simulados.
+Figura&nbsp;6: Detección en cámaras trampa según distancia al predio ganadero más cercano. Cada punto es un sitio; la curva es una regresión logística simple. Datos simulados.
 </figcaption>
 </figure>
 </div>
@@ -1357,14 +1370,14 @@ Tabla&nbsp;2: Regresión logística simple. La razón de odds del término de di
 <section id="modelo-de-ocupación" class="level3">
 <h3 class="anchored" data-anchor-id="modelo-de-ocupación">Modelo de ocupación</h3>
 <p>La detección simple mezcla dos cosas: que el visón esté en el sitio y que la cámara lo registre. El modelo de ocupación las separa con las visitas repetidas de cada cámara. Estima la <strong>probabilidad de ocupación</strong> del sitio (ψ) y la <strong>probabilidad de detección</strong> en cada visita (p), esta última en función de los días de funcionamiento de la cámara. La hipótesis se evalúa sobre ψ, según la distancia al predio ganadero más cercano.</p>
-<p>Se compararon dos modelos con AIC: ocupación constante y ocupación dependiente de la distancia (<a href="#tbl-aic" class="quarto-xref">Tabla&nbsp;3</a>). La <a href="#fig-ocupacion" class="quarto-xref">Figura&nbsp;6</a> muestra la ocupación predicha y <a href="#tbl-coef" class="quarto-xref">Tabla&nbsp;4</a> los coeficientes del modelo con distancia.</p>
+<p>Se compararon dos modelos con AIC: ocupación constante y ocupación dependiente de la distancia (<a href="#tbl-aic" class="quarto-xref">Tabla&nbsp;3</a>). La <a href="#fig-ocupacion" class="quarto-xref">Figura&nbsp;7</a> muestra la ocupación predicha y <a href="#tbl-coef" class="quarto-xref">Tabla&nbsp;4</a> los coeficientes del modelo con distancia.</p>
 <div id="fig-ocupacion" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de líneas con la probabilidad de ocupación predicha, de 0 a 100 por ciento, frente a la distancia al predio ganadero más cercano en kilómetros, con una banda de intervalo de confianza">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ocupacion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/ocupacion_ganaderia.png" class="img-fluid figure-img" alt="Gráfico de líneas con la probabilidad de ocupación predicha, de 0 a 100 por ciento, frente a la distancia al predio ganadero más cercano en kilómetros, con una banda de intervalo de confianza">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ocupacion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;6: Probabilidad de ocupación de visón (ψ) predicha según la distancia al predio ganadero más cercano. La línea es la estimación y la banda, el intervalo de confianza 95%.
+Figura&nbsp;7: Probabilidad de ocupación de visón (ψ) predicha según la distancia al predio ganadero más cercano. La línea es la estimación y la banda, el intervalo de confianza 95%.
 </figcaption>
 </figure>
 </div>
@@ -1470,7 +1483,7 @@ Tabla&nbsp;4: Coeficientes del modelo de ocupación con distancia. Escala logit;
 </div>
 </div>
 <p>El modelo que incluye la distancia se ajustó claramente mejor que el de ocupación constante (Δ AIC = 6,4; peso de AIC = 0,96). La ocupación disminuye al aumentar la distancia al predio ganadero (coeficiente = −1,06 en escala logit por desviación estándar; error estándar = 0,43; p = 0,013). Por cada 2,4 km adicionales, que equivalen a una desviación estándar, las odds de ocupación se reducen a cerca de un tercio (razón de odds ≈ 0,35; IC 95 % aproximado: 0,15 a 0,80).</p>
-<p>Para un sitio a la distancia promedio, la ocupación estimada es de cerca de 54 %, y la probabilidad de detectar al visón en una visita, si el sitio está ocupado, de cerca de 53 %. Los días de funcionamiento de la cámara no mostraron relación con la detección en esta base (p = 0,99). Con 50 sitios la incertidumbre es considerable, como muestra la banda de confianza de la <a href="#fig-ocupacion" class="quarto-xref">Figura&nbsp;6</a>.</p>
+<p>Para un sitio a la distancia promedio, la ocupación estimada es de cerca de 54 %, y la probabilidad de detectar al visón en una visita, si el sitio está ocupado, de cerca de 53 %. Los días de funcionamiento de la cámara no mostraron relación con la detección en esta base (p = 0,99). Con 50 sitios la incertidumbre es considerable, como muestra la banda de confianza de la <a href="#fig-ocupacion" class="quarto-xref">Figura&nbsp;7</a>.</p>
 <!-- Cifras tomadas de data/resultados/modelo_ocupacion_aic.csv, modelo_ocupacion_coef.csv y modelo_ganaderia.csv; actualizar si se vuelve a simular o a ajustar. -->
 </section>
 </section>
