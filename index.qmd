@@ -155,6 +155,12 @@ La @fig-deteccion muestra, para cada cámara trampa, si registró visón. En 24 
 
 ## Exploración de los datos
 
+Primero se muestran todos los registros de la base (\@fig-heatmap). Cada celda es un registro de un sitio en una visita, y los sitios están ordenados desde el más cercano al más lejano de un predio ganadero. Cada una de las columnas representan el número de visitas. Para el caso de Cámaras trampa, la primera visita corresponde a la instalación, por lo que no se registraron datos. Cada fila representa un sitio.
+
+![](figures/heatmap_deteccion.png){#fig-heatmap fig-alt="Mapa de calor con cuatro paneles, uno por método de detección: cámara trampa, huellas, fecas y avistamiento"}
+
+\
+
 Las tablas con el tamaño de la base y los registros por método están en la sección *Datos*. La @fig-metodos muestra el porcentaje de registros con detección según el método de muestreo.
 
 ![Porcentaje de registros con detección de visón, por método.](figures/detecciones_metodo.png){#fig-metodos fig-alt="Gráfico de puntos con intervalos de confianza del porcentaje de registros con detección de visón por método: cámara trampa, huellas, fecas y avistamiento"}
@@ -165,7 +171,7 @@ La detección fue mayor en las cámaras trampa (28,5 %; 41 de 144 registros) y e
 
 ## Presencia de visón y distancia a centros productivos
 
-Para evaluar la hipótesis se usan solo los registros de **cámaras trampa**.
+Para evaluar la hipótesis se usan solo los registros de cámaras trampa, detección de fecas, recolección de fecas, y avistamientos.
 
 ### Exploración: detección según distancia
 
