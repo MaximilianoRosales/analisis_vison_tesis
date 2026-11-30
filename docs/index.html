@@ -8,7 +8,7 @@
 
 <meta name="author" content="Maximiliano Rosales Vergara">
 
-<title>¿Dónde se encuentra el Visón? Proximidad a centros ganaderos productivos como determinante de la presencia o ausencia de Visón Americano (Neogale vison) – Visón americano en riberas de La Araucanía</title>
+<title>¿Dónde se encuentra el Visón? Asociación entre la proximidad a predios ganaderos y la ocupación del Visón Americano (Neogale vison) – Visón americano en riberas de La Araucanía</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -114,7 +114,7 @@ div.csl-indent {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link active" href="./index.html" aria-current="page"> 
-<span class="menu-text">¿Dónde se encuentra el Visón? Proximidad a centros ganaderos productivos como determinante de la presencia o ausencia de Visón Americano (Neogale vison)</span></a>
+<span class="menu-text">¿Dónde se encuentra el Visón? Asociación entre la proximidad a predios ganaderos y la ocupación del Visón Americano (Neogale vison)</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -141,10 +141,12 @@ div.csl-indent {
   <li><a href="#métodos" id="toc-métodos" class="nav-link" data-scroll-target="#métodos">Métodos</a>
   <ul class="collapse">
   <li><a href="#diseño-de-muestreo" id="toc-diseño-de-muestreo" class="nav-link" data-scroll-target="#diseño-de-muestreo">Diseño de muestreo</a></li>
+  <li><a href="#datos-simulados-1" id="toc-datos-simulados-1" class="nav-link" data-scroll-target="#datos-simulados-1">Datos simulados</a></li>
   <li><a href="#datos" id="toc-datos" class="nav-link" data-scroll-target="#datos">Datos</a></li>
   <li><a href="#contenido-de-la-base" id="toc-contenido-de-la-base" class="nav-link" data-scroll-target="#contenido-de-la-base">Contenido de la base</a></li>
   <li><a href="#limpieza-de-datos" id="toc-limpieza-de-datos" class="nav-link" data-scroll-target="#limpieza-de-datos">Limpieza de datos</a></li>
   <li><a href="#diccionario" id="toc-diccionario" class="nav-link" data-scroll-target="#diccionario">Diccionario</a></li>
+  <li><a href="#análisis" id="toc-análisis" class="nav-link" data-scroll-target="#análisis">Análisis</a></li>
   </ul></li>
   <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados">Resultados</a>
   <ul class="collapse">
@@ -152,7 +154,12 @@ div.csl-indent {
   <li><a href="#exploración-de-los-datos" id="toc-exploración-de-los-datos" class="nav-link" data-scroll-target="#exploración-de-los-datos">Exploración de los datos</a></li>
   <li><a href="#presencia-de-visón-y-distancia-a-centros-productivos" id="toc-presencia-de-visón-y-distancia-a-centros-productivos" class="nav-link" data-scroll-target="#presencia-de-visón-y-distancia-a-centros-productivos">Presencia de visón y distancia a centros productivos</a></li>
   </ul></li>
-  <li><a href="#discusión-y-próximos-pasos" id="toc-discusión-y-próximos-pasos" class="nav-link" data-scroll-target="#discusión-y-próximos-pasos">Discusión y próximos pasos</a></li>
+  <li><a href="#discusión-y-próximos-pasos" id="toc-discusión-y-próximos-pasos" class="nav-link" data-scroll-target="#discusión-y-próximos-pasos">Discusión y próximos pasos</a>
+  <ul class="collapse">
+  <li><a href="#interpretación" id="toc-interpretación" class="nav-link" data-scroll-target="#interpretación">Interpretación</a></li>
+  <li><a href="#limitaciones" id="toc-limitaciones" class="nav-link" data-scroll-target="#limitaciones">Limitaciones</a></li>
+  <li><a href="#próximos-pasos" id="toc-próximos-pasos" class="nav-link" data-scroll-target="#próximos-pasos">Próximos pasos</a></li>
+  </ul></li>
   <li><a href="#reproducibilidad" id="toc-reproducibilidad" class="nav-link" data-scroll-target="#reproducibilidad">Reproducibilidad</a></li>
   </ul>
 </nav>
@@ -162,8 +169,7 @@ div.csl-indent {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">¿Dónde se encuentra el Visón? Proximidad a centros ganaderos productivos como determinante de la presencia o ausencia de Visón Americano (Neogale vison)</h1>
-<p class="subtitle lead">Modelo de ocupación, detección y distancia a centros productivos</p>
+<h1 class="title">¿Dónde se encuentra el Visón? Asociación entre la proximidad a predios ganaderos y la ocupación del Visón Americano (Neogale vison)</h1>
 </div>
 
 
@@ -203,7 +209,7 @@ div.csl-indent {
 </div>
 <section id="introducción" class="level1">
 <h1>Introducción</h1>
-<p>Diversos estudios sobre especies invasoras en la Patagonia han identificado que diferentes centros productivos agrícolas y pecuarios brindan recursos clave que favorecen la presencia del visón americano (<em>Neogale vison)</em> en los ríos próximos a estos centros (<span class="citation" data-cites="failla2019">Failla y Fasola (<a href="#ref-failla2019" role="doc-biblioref">2019</a>)</span>; <span class="citation" data-cites="lópez2023">López et&nbsp;al. (<a href="#ref-lópez2023" role="doc-biblioref">2023</a>)</span>), planteando serios problemas para la conservación de fauna, generando, además, pérdidas económicas para productores rurales (<span class="citation" data-cites="lópez2023">López et&nbsp;al. (<a href="#ref-lópez2023" role="doc-biblioref">2023</a>)</span>). Estudiar cómo las características del paisaje, y, en este caso, la distancia a centros productivos, condicionan la presencia o ausencia del visón es fundamental para identificar zonas de alto riesgo y para diseñar estrategias de control eficientes que prevengan su expansión a otras cuencas hidrográficas.</p>
+<p>Diversos estudios sobre especies invasoras en la Patagonia han identificado que diferentes centros productivos agrícolas y pecuarios brindan recursos clave que favorecen la presencia del visón americano (<em>Neogale vison)</em> en los ríos próximos a estos centros <span class="citation" data-cites="failla2019 lópez2023">(<a href="#ref-failla2019" role="doc-biblioref">Failla y Fasola 2019</a>; <a href="#ref-lópez2023" role="doc-biblioref">López et&nbsp;al. 2023</a>)</span>, planteando serios problemas para la conservación de fauna, generando, además, pérdidas económicas para productores rurales <span class="citation" data-cites="lópez2023">(<a href="#ref-lópez2023" role="doc-biblioref">López et&nbsp;al. 2023</a>)</span>. Estudiar cómo las características del paisaje, y, en este caso, la distancia a centros productivos, condicionan la presencia o ausencia del visón es fundamental para identificar zonas de alto riesgo y para diseñar estrategias de control eficientes que prevengan su expansión a otras cuencas hidrográficas.</p>
 <p>El visón americano (<em>Neogale vison</em>) es una mamífero canívoro semiacuático perteneciente a la familia Mustelidae, originario de América del Norte <span class="citation" data-cites="failla2019">(<a href="#ref-failla2019" role="doc-biblioref">Failla y Fasola 2019</a>)</span>, introducido en Chile en la década de 1930 para la producción de pieles <span class="citation" data-cites="mora2018">(<a href="#ref-mora2018" role="doc-biblioref">Mora et&nbsp;al. 2018</a>)</span>. Su ámbito de hogar depende de una interfaz agua-tierra, movilizándose dentro de los primeros 50 metros desde orillas de ríos, lagos, arroyos y costas, con territorialidades que varían entre 1.5 y 1.8 km a lo largo de los cuerpos de agua <span class="citation" data-cites="mora2018 fasola2014">(<a href="#ref-mora2018" role="doc-biblioref">Mora et&nbsp;al. 2018</a>; <a href="#ref-fasola2014" role="doc-biblioref">Fasola y Valenzuela 2014</a>)</span>. Presenta una plasticidad ecológica elevada, siendo capaz de establecerse tanto en biomas de bosques templados, estepas, ambientes dulceacuícolas y marinos <span class="citation" data-cites="failla2019">(<a href="#ref-failla2019" role="doc-biblioref">Failla y Fasola 2019</a>)</span>. Al ser un depredador generalista con una variada composición de dieta, alimentándose de pequeños mamíferos, aves, peces, crustáceos, anfibios, reptiles e insectos <span class="citation" data-cites="failla2019 fasola2014">(<a href="#ref-failla2019" role="doc-biblioref">Failla y Fasola 2019</a>; <a href="#ref-fasola2014" role="doc-biblioref">Fasola y Valenzuela 2014</a>)</span>, genera grandes presiones sobre poblaciones vulnerables, sobreponiendo su nicho trófico y compitiendo por espacio con especies nativas, como el Huillín (<em>Lontra provocax</em>), además de actual como vector transmisor de enfermedades de animales domésticos hacia fauna silvestre nativa <span class="citation" data-cites="goicolea2023 lópez2023">(<a href="#ref-goicolea2023" role="doc-biblioref">Goicolea et&nbsp;al. 2023</a>; <a href="#ref-lópez2023" role="doc-biblioref">López et&nbsp;al. 2023</a>)</span>.</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -224,13 +230,13 @@ Figura&nbsp;1: Visón americano (<em>Neogale vison</em>). Imagen tomada de: Drop
 <h2 class="anchored" data-anchor-id="preguntas-de-investigación">Preguntas de investigación</h2>
 <ol type="1">
 <li>¿Dónde se encuentra el visón americano en el área de estudio?</li>
-<li>¿Afecta la distancia a los centros productivos ganaderos la detección del visón en las cámaras trampa?</li>
-<li>Si la afecta, ¿de qué manera?</li>
+<li>¿Cómo se relaciona la distancia al predio ganadero más cercano con la probabilidad de ocupación del visón americano, una vez considerada la probabilidad de detección de las cámaras trampa?</li>
+<li>Si existe una relación, ¿en qué sentido y con qué magnitud?</li>
 </ol>
 </section>
 <section id="hipótesis" class="level2">
 <h2 class="anchored" data-anchor-id="hipótesis">Hipótesis</h2>
-<p>A menor distancia a centros productivos ganaderos, mayor probabilidad de detección del visón americano.</p>
+<p>A menor distancia al predio ganadero más cercano, mayor probabilidad de ocupación del visón americano.</p>
 </section>
 </section>
 <section id="área-de-estudio" class="level1">
@@ -251,9 +257,75 @@ Figura&nbsp;2: Área de estudio: red hídrica, sitios de muestreo y centros prod
 <h1>Métodos</h1>
 <section id="diseño-de-muestreo" class="level2">
 <h2 class="anchored" data-anchor-id="diseño-de-muestreo">Diseño de muestreo</h2>
-<p>Se registra la presencia o ausencia de visón en sitios ribereños mediante el uso de cámaras trampa</p>
-<!-- TODO: número de sitios, criterio de selección, esfuerzo de muestreo, visitas repetidas. -->
-<!-- TODO: explicar qué parámetros se simularon (ver data/simulacion/parametros_simulacion.csv) y por qué. -->
+<p>Se registra la presencia o ausencia de visón en sitios ribereños mediante el uso de cámaras trampa.</p>
+<p>El diseño se simuló como un ensayo del muestreo de la tesis:</p>
+<ul>
+<li><strong>50 sitios</strong> ubicados sobre la red hídrica del área de estudio, separados por al menos 4 km. Se reservaron cupos mínimos de 6 sitios en cada uno de los ríos Toltén, Pucón, Trancura y Liucura, y el resto se repartió al azar en proporción a la longitud de cada cauce.</li>
+<li><strong>Una cámara trampa por sitio</strong>, en la ribera, activa durante unos tres meses, y <strong>un transecto de 3 km</strong> de ribera por sitio (1,5 km aguas arriba y 1,5 km aguas abajo).</li>
+<li><strong>Cuatro visitas</strong> por sitio en una temporada (noviembre de 2026 a febrero de 2027), separadas por unos 30 días.</li>
+<li>Además de las cámaras, la base simulada incluye <strong>huellas, fecas y avistamientos</strong> en cada visita, por lo que cada fila es un registro de sitio × visita × método (50 × 4 × 4 = 800 registros).</li>
+</ul>
+<!-- TODO: confirmar con tu profesor guía que este diseño coincide con el que planeas en terreno (número de sitios, separación, duración de las cámaras y si se usarán los otros métodos). -->
+</section>
+<section id="datos-simulados-1" class="level2">
+<h2 class="anchored" data-anchor-id="datos-simulados-1">Datos simulados</h2>
+<p>Como todavía no hay datos de terreno, la presencia del visón se simuló con un <strong>modelo de ocupación de parámetros conocidos</strong>. La ocupación de cada sitio depende de la cercanía a centros productivos (medida a lo largo de la red hídrica) y de características de la ribera, así se puede comprobar si el análisis recupera lo que se simuló. La <a href="#tbl-parametros" class="quarto-xref">Tabla&nbsp;1</a> muestra esos parámetros. En esta simulación, el predictor con mayor efecto sobre la ocupación es la cercanía a pisciculturas.</p>
+<p>La detección es imperfecta y depende del método. En las cámaras trampa aumenta con los días de funcionamiento; en huellas y fecas depende del sustrato, la lluvia, el nivel del río y la experiencia del observador; y los avistamientos tienen una probabilidad baja y constante. Se incluyeron falsos positivos de baja frecuencia en huellas y fecas. Por último, la planilla se “ensució” con errores típicos de digitación, para ensayar el proceso de limpieza descrito más abajo.</p>
+<div class="cell">
+<div id="tbl-parametros" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-parametros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1: Parámetros verdaderos de la ocupación simulada. Escala logit; los predictores están estandarizados y la cercanía es el negativo del logaritmo de la distancia por el río.
+</figcaption>
+<div aria-describedby="tbl-parametros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Parámetro</th>
+<th style="text-align: right;">Valor verdadero</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">intercepto</td>
+<td style="text-align: right;">0.10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">cercania_piscicultura</td>
+<td style="text-align: right;">0.90</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cercania_ganaderia</td>
+<td style="text-align: right;">0.35</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">cercania_avicola</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cob_veg_riberena</td>
+<td style="text-align: right;">0.50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">n_refugios</td>
+<td style="text-align: right;">0.30</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">altitud</td>
+<td style="text-align: right;">-0.40</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pct_urbano</td>
+<td style="text-align: right;">-0.30</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section>
 <section id="datos" class="level2">
 <h2 class="anchored" data-anchor-id="datos">Datos</h2>
@@ -1168,18 +1240,27 @@ Figura&nbsp;2: Área de estudio: red hídrica, sitios de muestreo y centros prod
 </div>
 <p>También está disponible como archivo: <a href="https://github.com/MaximilianoRosales/analisis_vison_tesis/blob/main/documentos/diccionario_datos.csv"><code>documentos/diccionario_datos.csv</code></a>.</p>
 </section>
+<section id="análisis" class="level2">
+<h2 class="anchored" data-anchor-id="análisis">Análisis</h2>
+<p>Para evaluar la hipótesis se usan solo los registros de <strong>cámaras trampa</strong>, que no tienen falsos positivos en la simulación. La visita de instalación y las fallas totales de cámara no tienen dato, así que cada sitio aporta hasta tres visitas útiles.</p>
+<p>Se ajustó un <strong>modelo de ocupación de una temporada</strong> con el paquete <code>unmarked</code> de R. El modelo estima dos probabilidades: la ocupación del sitio (ψ), que depende de la distancia al predio ganadero más cercano (en línea recta, en km y estandarizada), y la detección en cada visita (p), que depende de los días de funcionamiento de la cámara. Se compararon con AIC un modelo de ocupación constante y uno con la distancia.</p>
+<p>El modelo supone que el estado del sitio (ocupado o no) no cambia entre visitas, que los sitios son independientes entre sí y que no hay falsos positivos.</p>
+<!-- TODO: agregar la referencia del modelo de ocupación en Zotero (por ejemplo, MacKenzie et al. 2002) y citarla aquí. -->
+<!-- TODO: justificar por qué se eligió solo la distancia a ganadería como covariable de ocupación. -->
+</section>
 </section>
 <section id="resultados" class="level1">
 <h1>Resultados</h1>
 <section id="detección-de-cámaras-trampa-de-visón-americano" class="level2">
 <h2 class="anchored" data-anchor-id="detección-de-cámaras-trampa-de-visón-americano">Detección de cámaras trampa de visón americano</h2>
-<div id="fig-deteccion" class="quarto-float quarto-figure quarto-figure-center anchored">
+<p>La <a href="#fig-deteccion" class="quarto-xref">Figura&nbsp;3</a> muestra, para cada cámara trampa, si registró visón. En 24 de los 50 sitios (48 %) la cámara registró al menos una detección.</p>
+<div id="fig-deteccion" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Mapa del área de estudio con las cámaras trampa; las cámaras con detección de visón están marcadas con un ícono de visón y las demás en rojo">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-deteccion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/mapa_deteccion.png" id="fig-deteccion" class="img-fluid figure-img">
+<img src="figures/mapa_deteccion.png" class="img-fluid figure-img" alt="Mapa del área de estudio con las cámaras trampa; las cámaras con detección de visón están marcadas con un ícono de visón y las demás en rojo">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-deteccion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;3
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-deteccion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3: Detección de visón en cámaras trampa. Cada punto es una cámara; el ícono de visón marca las que registraron al menos una detección.
 </figcaption>
 </figure>
 </div>
@@ -1187,36 +1268,44 @@ Figura&nbsp;3
 <section id="exploración-de-los-datos" class="level2">
 <h2 class="anchored" data-anchor-id="exploración-de-los-datos">Exploración de los datos</h2>
 <p>Las tablas con el tamaño de la base y los registros por método están en la sección <em>Datos</em>. La <a href="#fig-metodos" class="quarto-xref">Figura&nbsp;4</a> muestra el porcentaje de registros con detección según el método de muestreo.</p>
-<div id="fig-metodos" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de barras con el porcentaje de detección de visón por método: cámara trampa, huellas, fecas y avistamiento">
+<div id="fig-metodos" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de puntos con intervalos de confianza del porcentaje de registros con detección de visón por método: cámara trampa, huellas, fecas y avistamiento">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-metodos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/detecciones_metodo.png" class="img-fluid figure-img" alt="Gráfico de barras con el porcentaje de detección de visón por método: cámara trampa, huellas, fecas y avistamiento">
+<img src="figures/detecciones_metodo.png" class="img-fluid figure-img" alt="Gráfico de puntos con intervalos de confianza del porcentaje de registros con detección de visón por método: cámara trampa, huellas, fecas y avistamiento">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-metodos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;4: Porcentaje de registros con detección de visón, por método. Datos simulados.
+Figura&nbsp;4: Porcentaje de registros con detección de visón, por método.
 </figcaption>
 </figure>
 </div>
-<!-- TODO: interpretar la figura cuando la hayas revisado (qué método detecta más, y por qué podría ser en la simulación). -->
+<p>La detección fue mayor en las cámaras trampa (28,5 %; 41 de 144 registros) y en las huellas (26 %; 52 de 200), seguidas de las fecas (20,5 %; 41 de 200). Los avistamientos casi no detectaron visón (5 %; 10 de 200). Los intervalos de confianza de cámaras, huellas y fecas se solapan, así que solo el avistamiento se distingue claramente de los demás. Estas diferencias reflejan los parámetros de detección fijados en la simulación, por ejemplo la probabilidad baja de los avistamientos, y no una propiedad real de los métodos.</p>
+<!-- Cifras tomadas de data/resultados/detecciones_metodo.csv; actualizar si se vuelve a simular. -->
 </section>
 <section id="presencia-de-visón-y-distancia-a-centros-productivos" class="level2">
 <h2 class="anchored" data-anchor-id="presencia-de-visón-y-distancia-a-centros-productivos">Presencia de visón y distancia a centros productivos</h2>
-<p>Para evaluar la hipótesis se usan solo los registros de <strong>cámaras trampa</strong>. Cada sitio se clasifica según haya tenido o no alguna detección de visón, y se compara con la distancia en línea recta al predio ganadero más cercano.</p>
-<div id="fig-ocupacion" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de puntos con la detección en cámaras trampa (sí o no) frente a la distancia a ganadería en kilómetros, con una curva de regresión logística">
+<p>Para evaluar la hipótesis se usan solo los registros de <strong>cámaras trampa</strong>.</p>
+<section id="exploración-detección-según-distancia" class="level3">
+<h3 class="anchored" data-anchor-id="exploración-detección-según-distancia">Exploración: detección según distancia</h3>
+<p>Primero se clasifica cada sitio según haya tenido o no alguna detección de visón, y se compara con la distancia en línea recta al predio ganadero más cercano (<a href="#fig-distancia" class="quarto-xref">Figura&nbsp;5</a>). Como exploración, se ajustó una regresión logística simple (<a href="#tbl-logistica" class="quarto-xref">Tabla&nbsp;2</a>).</p>
+<div id="fig-distancia" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de puntos con la detección en cámaras trampa (sí o no) de cada sitio frente a la distancia a ganadería en kilómetros, con una curva de regresión logística y su banda de confianza">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-ocupacion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/ocupacion_ganaderia.png" class="img-fluid figure-img" alt="Gráfico de puntos con la detección en cámaras trampa (sí o no) frente a la distancia a ganadería en kilómetros, con una curva de regresión logística">
+<div aria-describedby="fig-distancia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/deteccion_distancia_ganaderia.png" class="img-fluid figure-img" alt="Gráfico de puntos con la detección en cámaras trampa (sí o no) de cada sitio frente a la distancia a ganadería en kilómetros, con una curva de regresión logística y su banda de confianza">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ocupacion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;5: Detección en cámaras trampa según distancia al predio ganadero más cercano. Cada punto es un sitio.
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-distancia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5: Detección en cámaras trampa según distancia al predio ganadero más cercano. Cada punto es un sitio; la curva es una regresión logística simple. Datos simulados.
 </figcaption>
 </figure>
 </div>
-<p>La <a href="#fig-ocupacion" class="quarto-xref">Figura&nbsp;5</a> muestra la relación observada. Como exploración, se ajustó una regresión logística simple, con la detección en cámaras como respuesta y la distancia (en km) como predictora.</p>
 <div class="cell">
+<div id="tbl-logistica" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-logistica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;2: Regresión logística simple. La razón de odds del término de distancia es por cada km adicional.
+</figcaption>
+<div aria-describedby="tbl-logistica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Regresión logística simple (datos simulados). La razón de odds del término de distancia es por cada km adicional.</caption>
+<table class="cell caption-top table table-sm table-striped small">
 <colgroup>
 <col style="width: 24%">
 <col style="width: 13%">
@@ -1260,25 +1349,158 @@ Figura&nbsp;5: Detección en cámaras trampa según distancia al predio ganadero
 </table>
 </div>
 </div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Advertencia</span>Cómo leer este resultado
+</figure>
 </div>
 </div>
-<div class="callout-body-container callout-body">
-<p>Es un análisis exploratorio con datos simulados. Además, la detección no equivale a presencia: un visón puede estar y no ser detectado. Con visitas repetidas, un modelo de ocupación permitiría separar ambas probabilidades.</p>
+<p>Cada kilómetro adicional de distancia al predio ganadero más cercano se asocia con una reducción de cerca de 33 % en las odds de detectar visón en las cámaras de un sitio (razón de odds = 0,67; IC 95 %: 0,49 a 0,90; p = 0,009). Las distancias en la base van de 0,3 a 9,9 km, con un promedio de 4,0 km.</p>
+</section>
+<section id="modelo-de-ocupación" class="level3">
+<h3 class="anchored" data-anchor-id="modelo-de-ocupación">Modelo de ocupación</h3>
+<p>La detección simple mezcla dos cosas: que el visón esté en el sitio y que la cámara lo registre. El modelo de ocupación las separa con las visitas repetidas de cada cámara. Estima la <strong>probabilidad de ocupación</strong> del sitio (ψ) y la <strong>probabilidad de detección</strong> en cada visita (p), esta última en función de los días de funcionamiento de la cámara. La hipótesis se evalúa sobre ψ, según la distancia al predio ganadero más cercano.</p>
+<p>Se compararon dos modelos con AIC: ocupación constante y ocupación dependiente de la distancia (<a href="#tbl-aic" class="quarto-xref">Tabla&nbsp;3</a>). La <a href="#fig-ocupacion" class="quarto-xref">Figura&nbsp;6</a> muestra la ocupación predicha y <a href="#tbl-coef" class="quarto-xref">Tabla&nbsp;4</a> los coeficientes del modelo con distancia.</p>
+<div id="fig-ocupacion" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de líneas con la probabilidad de ocupación predicha, de 0 a 100 por ciento, frente a la distancia al predio ganadero más cercano en kilómetros, con una banda de intervalo de confianza">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ocupacion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/ocupacion_ganaderia.png" class="img-fluid figure-img" alt="Gráfico de líneas con la probabilidad de ocupación predicha, de 0 a 100 por ciento, frente a la distancia al predio ganadero más cercano en kilómetros, con una banda de intervalo de confianza">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ocupacion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6: Probabilidad de ocupación de visón (ψ) predicha según la distancia al predio ganadero más cercano. La línea es la estimación y la banda, el intervalo de confianza 95%.
+</figcaption>
+</figure>
+</div>
+<div class="cell">
+<div id="tbl-aic" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-aic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;3: Comparación de modelos de ocupación con AIC (datos simulados). Menor AIC indica mejor ajuste.
+</figcaption>
+<div aria-describedby="tbl-aic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Modelo</th>
+<th style="text-align: right;">Parámetros</th>
+<th style="text-align: right;">AIC</th>
+<th style="text-align: right;">Δ AIC</th>
+<th style="text-align: right;">Peso AIC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">157.2321</td>
+<td style="text-align: right;">0.000000</td>
+<td style="text-align: right;">0.9605191</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">163.6154</td>
+<td style="text-align: right;">6.383316</td>
+<td style="text-align: right;">0.0394809</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
-<!-- TODO: interpretar el sentido y la magnitud de la relación cuando hayas revisado la figura y la tabla. -->
+</figure>
+</div>
+</div>
+<div class="cell">
+<div id="tbl-coef" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-coef-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4: Coeficientes del modelo de ocupación con distancia. Escala logit; la distancia está estandarizada, por lo que el efecto es por cada desviación estándar.
+</figcaption>
+<div aria-describedby="tbl-coef-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 59%">
+<col style="width: 12%">
+<col style="width: 13%">
+<col style="width: 8%">
+<col style="width: 7%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Parámetro</th>
+<th style="text-align: right;">Estimador</th>
+<th style="text-align: right;">Error est.</th>
+<th style="text-align: right;">z</th>
+<th style="text-align: right;">p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ocupación: intercepto</td>
+<td style="text-align: right;">0.158</td>
+<td style="text-align: right;">0.389</td>
+<td style="text-align: right;">0.406</td>
+<td style="text-align: right;">0.685</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ocupación: distancia a ganadería (estandarizada)</td>
+<td style="text-align: right;">-1.057</td>
+<td style="text-align: right;">0.425</td>
+<td style="text-align: right;">-2.490</td>
+<td style="text-align: right;">0.013</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Detección: intercepto</td>
+<td style="text-align: right;">0.121</td>
+<td style="text-align: right;">0.295</td>
+<td style="text-align: right;">0.411</td>
+<td style="text-align: right;">0.681</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Detección: días de cámara (estandarizados)</td>
+<td style="text-align: right;">-0.004</td>
+<td style="text-align: right;">0.366</td>
+<td style="text-align: right;">-0.011</td>
+<td style="text-align: right;">0.992</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>El modelo que incluye la distancia se ajustó claramente mejor que el de ocupación constante (Δ AIC = 6,4; peso de AIC = 0,96). La ocupación disminuye al aumentar la distancia al predio ganadero (coeficiente = −1,06 en escala logit por desviación estándar; error estándar = 0,43; p = 0,013). Por cada 2,4 km adicionales, que equivalen a una desviación estándar, las odds de ocupación se reducen a cerca de un tercio (razón de odds ≈ 0,35; IC 95 % aproximado: 0,15 a 0,80).</p>
+<p>Para un sitio a la distancia promedio, la ocupación estimada es de cerca de 54 %, y la probabilidad de detectar al visón en una visita, si el sitio está ocupado, de cerca de 53 %. Los días de funcionamiento de la cámara no mostraron relación con la detección en esta base (p = 0,99). Con 50 sitios la incertidumbre es considerable, como muestra la banda de confianza de la <a href="#fig-ocupacion" class="quarto-xref">Figura&nbsp;6</a>.</p>
+<!-- Cifras tomadas de data/resultados/modelo_ocupacion_aic.csv, modelo_ocupacion_coef.csv y modelo_ganaderia.csv; actualizar si se vuelve a simular o a ajustar. -->
+</section>
 </section>
 </section>
 <section id="discusión-y-próximos-pasos" class="level1">
 <h1>Discusión y próximos pasos</h1>
-<!-- TODO: limitaciones del diseño y de la simulación; plan de campaña de terreno. -->
+<section id="interpretación" class="level2">
+<h2 class="anchored" data-anchor-id="interpretación">Interpretación</h2>
+<p>Los resultados van en el sentido de la hipótesis: los sitios más cercanos a predios ganaderos tuvieron más detecciones y una mayor probabilidad de ocupación estimada. El modelo de ocupación permite afirmar algo más que la regresión exploratoria: la relación aparece sobre la ocupación del sitio y no solo sobre la detección, porque el modelo ya considera que la cámara puede no registrar a un visón presente.</p>
+<p>Dos precauciones. Primero, es una asociación en datos simulados y no demuestra que la ganadería cause la presencia del visón. Segundo, el efecto estimado no es directamente comparable con el parámetro verdadero de la simulación, que usa la distancia por el río en escala logarítmica y varios predictores a la vez. Como el predictor con mayor efecto simulado es la cercanía a pisciculturas, es posible que la distancia a ganadería esté reflejando en parte esa y otras variables correlacionadas. Probar esto requiere agregar covariables al modelo, y es una extensión natural del trabajo.</p>
+</section>
+<section id="limitaciones" class="level2">
+<h2 class="anchored" data-anchor-id="limitaciones">Limitaciones</h2>
+<ul>
+<li><strong>Los datos son simulados.</strong> Los resultados dependen de los parámetros elegidos y no son hallazgos ecológicos.</li>
+<li><strong>Tamaño de muestra pequeño.</strong> Con 50 sitios y como máximo tres visitas útiles por cámara, las estimaciones de ocupación y detección tienen mucha incertidumbre.</li>
+<li><strong>El modelo es simple.</strong> Incluye solo la distancia a ganadería. Si otras variables, como la cercanía a pisciculturas, se relacionan con la ocupación y también con la distancia a ganadería, el efecto estimado puede reflejarlas y no ser propio de la ganadería.</li>
+<li><strong>La distancia se midió en línea recta,</strong> mientras que el visón se mueve por la ribera. La distancia por el río puede describir mejor su ocupación.</li>
+<li><strong>Supuestos del modelo:</strong> cierre del estado del sitio durante la temporada e independencia entre sitios.</li>
+</ul>
+</section>
+<section id="próximos-pasos" class="level2">
+<h2 class="anchored" data-anchor-id="próximos-pasos">Próximos pasos</h2>
+<ul>
+<li>Repetir el análisis con datos de terreno, con el mismo flujo de trabajo reproducible.</li>
+<li>Probar otras covariables de ocupación y la distancia por el río, y comparar modelos.</li>
+<li>Elaborar un mapa de ocupación predicha para responder dónde se encuentra el visón.</li>
+<li>Comparar la ocupación estimada con el estado verdadero de los sitios simulados, para validar el modelo.</li>
+</ul>
+</section>
 </section>
 <section id="reproducibilidad" class="level1">
 <h1>Reproducibilidad</h1>
