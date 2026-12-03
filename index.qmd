@@ -18,6 +18,43 @@ bibliography: references.bib
 > ⚠️ **Los datos de este repositorio son simulados con ayuda de Claude (Opus 5.5 - Alto).** Todavía no se recogen datos de terreno de la tesis, así que se generó una base "tipo" con la estructura esperada. **No son resultados ecológicos reales**.
 :::
 
+```{r}
+#| label: setup-cifras
+library(readr)
+library(knitr)
+options(OutDec = ",")
+
+# Formato español: coma decimal
+fmt <- function(x, d = 1) formatC(x, format = "f", digits = d, decimal.mark = ",")
+pct <- function(x, d = 1) paste0(fmt(x, d), " %")
+fp  <- function(p) if (p < 0.001) "< 0,001" else paste0("= ", fmt(p, 3))
+
+limpio  <- read_csv("data/clean/vison_muestreo_limpio.csv", show_col_types = FALSE)
+metodos <- read_csv("data/resultados/detecciones_metodo.csv", show_col_types = FALSE)
+modelo  <- read_csv("data/resultados/modelo_ganaderia.csv", show_col_types = FALSE)
+aic     <- read_csv("data/resultados/modelo_ocupacion_aic.csv", show_col_types = FALSE)
+coef_occ <- read_csv("data/resultados/modelo_ocupacion_coef.csv", show_col_types = FALSE)
+
+# Una fila por sitio con cámara
+sitios_cam <- limpio |>
+  dplyr::filter(metodo == "camara_trampa", !is.na(deteccion)) |>
+  dplyr::group_by(id_sitio) |>
+  dplyr::summarise(det = max(deteccion), dist_km = dplyr::first(dist_euc_ganaderia_m) / 1000)
+
+n_sitios <- nrow(sitios_cam)
+n_det    <- sum(sitios_cam$det)
+m   <- function(met) metodos[metodos$metodo == met, ]
+b   <- modelo[modelo$termino == "dist_ganaderia_km", ]
+cd  <- coef_occ[grepl("Ocupación: distancia", coef_occ$parametro), ]
+ci  <- coef_occ[grepl("Ocupación: intercepto", coef_occ$parametro), ]
+cp  <- coef_occ[grepl("Detección: intercepto", coef_occ$parametro), ]
+cdias <- coef_occ[grepl("días de cámara", coef_occ$parametro), ]
+sd_km <- sd(sitios_cam$dist_km)
+or_sd <- exp(cd$estimador)
+or_lo <- exp(cd$estimador - 1.96 * cd$error_est)
+or_hi <- exp(cd$estimador + 1.96 * cd$error_est)
+```
+
 # Introducción
 
 Diversos estudios sobre especies invasoras en la Patagonia han identificado que diferentes centros productivos agrícolas y pecuarios brindan recursos clave que favorecen la presencia del visón americano (*Neogale vison)* en los ríos próximos a estos centros [@failla2019; @lópez2023], planteando serios problemas para la conservación de fauna, generando, además, pérdidas económicas para productores rurales [@lópez2023]. Estudiar cómo las características del paisaje, y, en este caso, la distancia a centros productivos, condicionan la presencia o ausencia del visón es fundamental para identificar zonas de alto riesgo y para diseñar estrategias de control eficientes que prevengan su expansión a otras cuencas hidrográficas.
@@ -75,9 +112,6 @@ La detección es imperfecta y depende del método. En las cámaras trampa aument
 #| label: tbl-parametros
 #| tbl-cap: "Parámetros verdaderos de la ocupación simulada. Escala logit; los predictores están estandarizados y la cercanía es el negativo del logaritmo de la distancia por el río."
 
-library(readr)
-library(knitr)
-
 parametros <- read_csv("data/simulacion/parametros_simulacion.csv", show_col_types = FALSE)
 kable(parametros[, c("parametro", "valor")], col.names = c("Parámetro", "Valor verdadero"))
 ```
@@ -94,9 +128,6 @@ Flujo de trabajo, desde los datos crudos hasta la tabla analizable:
 ## Contenido de la base
 
 ```{r}
-library(readr)
-library(knitr)
-
 resumen <- read_csv("data/resultados/resumen_base.csv", show_col_types = FALSE)
 kable(resumen, col.names = c("Indicador", "Valor"),
       caption = "Tamaño de la base de datos simulada.")
@@ -149,29 +180,25 @@ El modelo supone que el estado del sitio (ocupado o no) no cambia entre visitas,
 
 ## Detección de cámaras trampa de visón americano
 
-La @fig-deteccion muestra, para cada cámara trampa, si registró visón. En 24 de los 50 sitios (48 %) la cámara registró al menos una detección.
+La @fig-deteccion muestra, para cada cámara trampa, si registró visón. En `r n_det` de los `r n_sitios` sitios (`r pct(100 * n_det / n_sitios, 0)`) la cámara registró al menos una detección.
 
 ![Detección de visón en cámaras trampa. Cada punto es una cámara; el ícono de visón marca las que registraron al menos una detección.](figures/mapa_deteccion.png){#fig-deteccion fig-alt="Mapa del área de estudio con las cámaras trampa; las cámaras con detección de visón están marcadas con un ícono de visón y las demás en rojo"}
 
 ## Exploración de los datos
 
-Primero se muestran todos los registros de la base (@fig-heatmap). Cada celda es un registro de un sitio en una visita, y los sitios están ordenados desde el más cercano al más lejano de un predio ganadero. Cada una de las columnas representan el número de visitas. Para el caso de Cámaras trampa, la primera visita corresponde a la instalación, por lo que no se registraron datos. Cada fila representa un sitio.
+Primero se muestran todos los registros de la base (@fig-heatmap). Cada celda es un registro de un sitio en una visita, y los sitios están ordenados desde el más cercano al más lejano de un predio ganadero. Cada columna representa una visita y cada fila, un sitio. 
 
-![](figures/heatmap_deteccion.png){#fig-heatmap fig-alt="Mapa de calor con cuatro paneles, uno por método de detección: cámara trampa, huellas, fecas y avistamiento"}
-
-\
+![Historias de detección de visón por método. Cada fila es un sitio, ordenado de más cerca (arriba) a más lejos (abajo) del predio ganadero más cercano; cada columna es una visita. Verde: detección; gris: sin detección; blanco: sin dato (en las cámaras, la visita 1 es la instalación).](figures/heatmap_deteccion.png){#fig-heatmap fig-alt="Mapa de calor con cuatro paneles, uno por método de detección: cámara trampa, huellas, fecas y avistamiento"}
 
 Las tablas con el tamaño de la base y los registros por método están en la sección *Datos*. La @fig-metodos muestra el porcentaje de registros con detección según el método de muestreo.
 
 ![Porcentaje de registros con detección de visón, por método.](figures/detecciones_metodo.png){#fig-metodos fig-alt="Gráfico de puntos con intervalos de confianza del porcentaje de registros con detección de visón por método: cámara trampa, huellas, fecas y avistamiento"}
 
-La detección fue mayor en las cámaras trampa (28,5 %; 41 de 144 registros) y en las huellas (26 %; 52 de 200), seguidas de las fecas (20,5 %; 41 de 200). Los avistamientos casi no detectaron visón (5 %; 10 de 200). Los intervalos de confianza de cámaras, huellas y fecas se solapan, así que solo el avistamiento se distingue claramente de los demás. Estas diferencias reflejan los parámetros de detección fijados en la simulación, por ejemplo la probabilidad baja de los avistamientos, y no una propiedad real de los métodos.
-
-<!-- Cifras tomadas de data/resultados/detecciones_metodo.csv; actualizar si se vuelve a simular. -->
+La detección fue mayor en las cámaras trampa (`r pct(m("camara_trampa")$porcentaje_deteccion)`; `r m("camara_trampa")$detecciones` de `r m("camara_trampa")$validos` registros) y en las huellas (`r pct(m("huellas")$porcentaje_deteccion, 0)`; `r m("huellas")$detecciones` de `r m("huellas")$validos`), seguidas de las fecas (`r pct(m("fecas")$porcentaje_deteccion)`; `r m("fecas")$detecciones` de `r m("fecas")$validos`). Los avistamientos casi no detectaron visón (`r pct(m("avistamiento")$porcentaje_deteccion, 0)`; `r m("avistamiento")$detecciones` de `r m("avistamiento")$validos`). Los intervalos de confianza de cámaras, huellas y fecas se solapan, así que solo el avistamiento se distingue claramente de los demás. Estas diferencias reflejan los parámetros de detección fijados en la simulación, por ejemplo la probabilidad baja de los avistamientos, y no una propiedad real de los métodos.
 
 ## Presencia de visón y distancia a centros productivos
 
-Para evaluar la hipótesis se usan solo los registros de cámaras trampa, detección de fecas, recolección de fecas, y avistamientos.
+Para evaluar la hipótesis se usan solo los registros de cámaras trampa, que son los únicos sin falsos positivos en la simulación.
 
 ### Exploración: detección según distancia
 
@@ -183,15 +210,12 @@ Primero se clasifica cada sitio según haya tenido o no alguna detección de vis
 #| label: tbl-logistica
 #| tbl-cap: "Regresión logística simple. La razón de odds del término de distancia es por cada km adicional."
 
-library(readr)
-library(knitr)
-
 modelo <- read_csv("data/resultados/modelo_ganaderia.csv", show_col_types = FALSE)
 kable(modelo[, c("termino", "estimador", "error_est", "p_valor", "razon_odds", "or_ic_inf", "or_ic_sup")],
       col.names = c("Término", "Estimador", "Error est.", "p", "Razón de odds", "IC inf.", "IC sup."))
 ```
 
-Cada kilómetro adicional de distancia al predio ganadero más cercano se asocia con una reducción de cerca de 33 % en las odds de detectar visón en las cámaras de un sitio (razón de odds = 0,67; IC 95 %: 0,49 a 0,90; p = 0,009). Las distancias en la base van de 0,3 a 9,9 km, con un promedio de 4,0 km.
+Cada kilómetro adicional de distancia al predio ganadero más cercano se asocia con una reducción de cerca de `r pct(100 * (1 - b$razon_odds), 0)` en las odds de detectar visón en las cámaras de un sitio (razón de odds = `r fmt(b$razon_odds, 2)`; IC 95 %: `r fmt(b$or_ic_inf, 2)` a `r fmt(b$or_ic_sup, 2)`; p `r fp(b$p_valor)`). Las distancias en la base van de `r fmt(min(sitios_cam$dist_km))` a `r fmt(max(sitios_cam$dist_km))` km, con un promedio de `r fmt(mean(sitios_cam$dist_km))` km.
 
 ### Modelo de ocupación
 
@@ -217,11 +241,9 @@ coef_occ <- read_csv("data/resultados/modelo_ocupacion_coef.csv", show_col_types
 kable(coef_occ, col.names = c("Parámetro", "Estimador", "Error est.", "z", "p"))
 ```
 
-El modelo que incluye la distancia se ajustó claramente mejor que el de ocupación constante (Δ AIC = 6,4; peso de AIC = 0,96). La ocupación disminuye al aumentar la distancia al predio ganadero (coeficiente = −1,06 en escala logit por desviación estándar; error estándar = 0,43; p = 0,013). Por cada 2,4 km adicionales, que equivalen a una desviación estándar, las odds de ocupación se reducen a cerca de un tercio (razón de odds ≈ 0,35; IC 95 % aproximado: 0,15 a 0,80).
+El modelo que incluye la distancia se ajustó claramente mejor que el de ocupación constante (Δ AIC = `r fmt(max(aic$delta))`; peso de AIC = `r fmt(max(aic$AICwt), 2)`). La ocupación disminuye al aumentar la distancia al predio ganadero (coeficiente = `r fmt(cd$estimador, 2)` en escala logit por desviación estándar; error estándar = `r fmt(cd$error_est, 2)`; p `r fp(cd$p_valor)`). Por cada `r fmt(sd_km)` km adicionales, que equivalen a una desviación estándar, las odds de ocupación se reducen a cerca de un tercio (razón de odds ≈ `r fmt(or_sd, 2)`; IC 95 % aproximado: `r fmt(or_lo, 2)` a `r fmt(or_hi, 2)`).
 
-Para un sitio a la distancia promedio, la ocupación estimada es de cerca de 54 %, y la probabilidad de detectar al visón en una visita, si el sitio está ocupado, de cerca de 53 %. Los días de funcionamiento de la cámara no mostraron relación con la detección en esta base (p = 0,99). Con 50 sitios la incertidumbre es considerable, como muestra la banda de confianza de la @fig-ocupacion.
-
-<!-- Cifras tomadas de data/resultados/modelo_ocupacion_aic.csv, modelo_ocupacion_coef.csv y modelo_ganaderia.csv; actualizar si se vuelve a simular o a ajustar. -->
+Para un sitio a la distancia promedio, la ocupación estimada es de cerca de `r pct(100 * plogis(ci$estimador), 0)`, y la probabilidad de detectar al visón en una visita, si el sitio está ocupado, de cerca de `r pct(100 * plogis(cp$estimador), 0)`. Los días de funcionamiento de la cámara no mostraron relación con la detección en esta base (p = `r fmt(cdias$p_valor, 2)`). Con `r n_sitios` sitios la incertidumbre es considerable, como muestra la banda de confianza de la @fig-ocupacion.
 
 # Discusión y próximos pasos
 
