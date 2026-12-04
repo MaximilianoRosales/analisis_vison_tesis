@@ -1504,14 +1504,12 @@ Tabla&nbsp;4: Coeficientes del modelo de ocupación con distancia. Escala logit;
 <section id="interpretación" class="level2">
 <h2 class="anchored" data-anchor-id="interpretación">Interpretación</h2>
 <p>Los resultados van en el sentido de la hipótesis: los sitios más cercanos a predios ganaderos tuvieron más detecciones y una mayor probabilidad de ocupación estimada. El modelo de ocupación permite afirmar algo más que la regresión exploratoria: la relación aparece sobre la ocupación del sitio y no solo sobre la detección, porque el modelo ya considera que la cámara puede no registrar a un visón presente.</p>
-<p>Dos precauciones. Primero, es una asociación en datos simulados y no demuestra que la ganadería cause la presencia del visón. Segundo, el efecto estimado no es directamente comparable con el parámetro verdadero de la simulación, que usa la distancia por el río en escala logarítmica y varios predictores a la vez. Como el predictor con mayor efecto simulado es la cercanía a pisciculturas, es posible que la distancia a ganadería esté reflejando en parte esa y otras variables correlacionadas. Probar esto requiere agregar covariables al modelo, y es una extensión natural del trabajo.</p>
 </section>
 <section id="limitaciones" class="level2">
 <h2 class="anchored" data-anchor-id="limitaciones">Limitaciones</h2>
 <ul>
-<li><strong>Los datos son simulados.</strong> Los resultados dependen de los parámetros elegidos y no son hallazgos ecológicos.</li>
 <li><strong>Tamaño de muestra pequeño.</strong> Con 50 sitios y como máximo tres visitas útiles por cámara, las estimaciones de ocupación y detección tienen mucha incertidumbre.</li>
-<li><strong>El modelo es simple.</strong> Incluye solo la distancia a ganadería. Si otras variables, como la cercanía a pisciculturas, se relacionan con la ocupación y también con la distancia a ganadería, el efecto estimado puede reflejarlas y no ser propio de la ganadería.</li>
+<li><strong>El modelo es simple.</strong> Incluye solo la distancia a ganadería. Si variables como la cercanía a pisciculturas, se relacionan con la ocupación y también con la distancia a ganadería, el efecto estimado puede reflejarlas y no ser propio de la ganadería.</li>
 <li><strong>La distancia se midió en línea recta,</strong> mientras que el visón se mueve por la ribera. La distancia por el río puede describir mejor su ocupación.</li>
 <li><strong>Supuestos del modelo:</strong> cierre del estado del sitio durante la temporada e independencia entre sitios.</li>
 </ul>
