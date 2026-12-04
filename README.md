@@ -184,7 +184,7 @@ Rscript scripts/ejecutar_todo.R
 ## 7. Scripts
 
 | Script | Qué hace | Salida principal | Figura en el sitio |
-|:---|:---|:---|:---|
+|:-----------------|:-----------------|:-----------------|:-----------------|
 | `00_preparar_capas.R` | Prepara las capas espaciales base | `data/intermedio/capas_base.gpkg` |  |
 | `01_simular_centros_productivos.R` | Simula pisciculturas, ganaderías y avícolas | `data/raw/centros_productivos.csv` |  |
 | `02_simular_muestreo.R` | Simula el muestreo y "ensucia" la planilla | `data/raw/vison_muestreo_raw.csv`, `data/simulacion/` |  |
@@ -198,3 +198,12 @@ Rscript scripts/ejecutar_todo.R
 | `10_deteccion_metodo_dist.R` | Detección según distancia a ganadería | `figures/deteccion_distancia_ganaderia.png` | 6 |
 | `11_heatmap_metodo_dist.R` | Mapa de calor de historias de detección | `figures/heatmap_deteccion.png` | 4 |
 | `ejecutar_todo.R` | Corre los pasos anteriores y renderiza el sitio |  |  |
+
+## 8. Declaración de uso de inteligencia artificial
+
+En este proyecto se usaron modelos de inteligencia artificial de Anthropic (Claude) como apoyo. Soy responsable del contenido del repositorio y del sitio web.
+
+| Modelo | Uso |
+|:-----------------------------|:------------------------|
+| Claude Opus 5.5 (esfuerzo alto) | Generación de los datos simulados, ya que aún no existen datos de terreno de la tesis. |
+| Claude Sonnet 5.5 (esfuerzo medio) | Generación de códigos para análisis estadísticos y figuras. Auditoría del repositorio y del sitio web, con retroalimentación sobre errores, figuras, redacción y reproducibilidad (diciembre de 2026). Cifras del texto calculadas con código inline en `index.qmd`, `scripts/ejecutar_todo.R`. |
