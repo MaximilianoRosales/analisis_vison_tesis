@@ -259,13 +259,10 @@ Para un sitio a la distancia promedio, la ocupación estimada es de cerca de `r 
 
 Los resultados van en el sentido de la hipótesis: los sitios más cercanos a predios ganaderos tuvieron más detecciones y una mayor probabilidad de ocupación estimada. El modelo de ocupación permite afirmar algo más que la regresión exploratoria: la relación aparece sobre la ocupación del sitio y no solo sobre la detección, porque el modelo ya considera que la cámara puede no registrar a un visón presente.
 
-Dos precauciones. Primero, es una asociación en datos simulados y no demuestra que la ganadería cause la presencia del visón. Segundo, el efecto estimado no es directamente comparable con el parámetro verdadero de la simulación, que usa la distancia por el río en escala logarítmica y varios predictores a la vez. Como el predictor con mayor efecto simulado es la cercanía a pisciculturas, es posible que la distancia a ganadería esté reflejando en parte esa y otras variables correlacionadas. Probar esto requiere agregar covariables al modelo, y es una extensión natural del trabajo.
 
 ## Limitaciones
-
-- **Los datos son simulados.** Los resultados dependen de los parámetros elegidos y no son hallazgos ecológicos.
 - **Tamaño de muestra pequeño.** Con 50 sitios y como máximo tres visitas útiles por cámara, las estimaciones de ocupación y detección tienen mucha incertidumbre.
-- **El modelo es simple.** Incluye solo la distancia a ganadería. Si otras variables, como la cercanía a pisciculturas, se relacionan con la ocupación y también con la distancia a ganadería, el efecto estimado puede reflejarlas y no ser propio de la ganadería.
+- **El modelo es simple.** Incluye solo la distancia a ganadería. Si variables como la cercanía a pisciculturas, se relacionan con la ocupación y también con la distancia a ganadería, el efecto estimado puede reflejarlas y no ser propio de la ganadería.
 - **La distancia se midió en línea recta,** mientras que el visón se mueve por la ribera. La distancia por el río puede describir mejor su ocupación.
 - **Supuestos del modelo:** cierre del estado del sitio durante la temporada e independencia entre sitios.
 
