@@ -39,7 +39,7 @@
     "href": "index.html#datos",
     "title": "¿Dónde se encuentra el Visón? Asociación entre la proximidad a predios ganaderos y la ocupación del Visón Americano (Neogale vison)",
     "section": "Datos",
-    "text": "Datos\nFlujo de trabajo, desde los datos crudos hasta la tabla analizable:\n\nPreparación de capas base (00_preparar_capas.R)\nSimulación de centros productivos (01_simular_centros_productivos.R)\nSimulación del muestreo (02_simular_muestreo.R)\nLimpieza de datos (03_limpiar_datos.R)"
+    "text": "Datos\nFlujo de trabajo, desde los datos crudos hasta la tabla analizable:\n\nPreparación de capas base (00_preparar_capas.R)\nSimulación de centros productivos (01_simular_centros_productivos.R)\nSimulación del muestreo (02_simular_muestreo.R)\nLimpieza de datos (03_limpiar_datos.R)\nArea de estudio (04_mapa_area_estudio.R)\nResumen de los datos (05_resumen_datos.R)\nDetección según método (06_deteccion_metodo.R)\nMapa de detección de cámaras trampa (07_mapa_deteccion.R)\nModelo de ocupación (08_modelo_ocupacion.R)\nGLM (09_glm.R)\nDetección de cámaras trampa según distancia (10_deteccion_metodo_dist.R)\nHeatmap de detección de visón según distancia y método (11_heatmap_metodo_dist.R)"
   },
   {
     "objectID": "index.html#contenido-de-la-base",

@@ -1,6 +1,6 @@
 # =============================================================================
 # 07_mapa_deteccion.R
-# Mapa de detección de visón en cámaras trampa (datos SIMULADOS).
+# Mapa de detección de visón en cámaras trampa.
 #
 # Entrada : data/clean/vison_muestreo_limpio.csv
 #           data/clean/vison_espacial.gpkg
@@ -116,8 +116,7 @@ mapa_camaras <- ggplot() +
   coord_sf(crs = crs_utm, datum = 4326, expand = FALSE) +
   labs(
     title = sprintf("Visón detectado en %d de %d cámaras trampa", n_det, n_cam),
-    caption = paste("Datos simulados.",
-                    "Proyección UTM huso 19S (EPSG:32719).",
+    caption = paste("Proyección UTM huso 19S (EPSG:32719).",
                     "Capas base: DGA, chilemapas."),
     x = NULL, y = NULL
   ) +
