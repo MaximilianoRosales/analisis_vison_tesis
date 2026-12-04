@@ -153,7 +153,7 @@ Este proyecto se basa en mi tesis de magíster, que estudia la presencia/ausenci
 
 ## 5. Resultados del estudio
 
-[https://maximilianorosales.github.io/analisis_vison_tesis/https://maximilianorosales.github.io/analisis_vison_tesis/https://maximilianorosales.github.io/analisis_vison_tesis/](https://maximilianorosales.github.io/analisis_vison_tesis/)\
+<https://maximilianorosales.github.io/analisis_vison_tesis/>\
 
 ## 6. Como reproducir el análisis
 
