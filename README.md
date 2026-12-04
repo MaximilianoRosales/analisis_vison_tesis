@@ -16,9 +16,17 @@ Este proyecto se basa en mi tesis de magíster, que estudia la presencia/ausenci
 - **Métodos de detección:** huellas, fecas, cámaras trampa y avistamiento.
 - **Coordenadas:** UTM huso 19S (EPSG:32719).
 
-## 2. Pregunta de investigación
+## 2. Preguntas de investigación e hipótesis
 
-¿Cómo se distribuyen las detecciones de visón a lo largo de los ríos del área de estudio, y cómo varían con la distancia a centros productivos?
+1.  ¿Dónde se encuentra el visón americano en el área de estudio?
+
+2.  ¿Cómo se relaciona la distancia al predio ganadero más cercano con la probabilidad de ocupación del visón americano, una vez considerada la probabilidad de detección de las cámaras trampa?
+
+3.  Si existe una relación, ¿en qué sentido y con qué magnitud?
+
+**Hipótesis:** a menor distancia al predio ganadero más cercano, mayor probabilidad de ocupación del visón americano.
+
+**Análisis:** modelo de ocupación de una temporada con el paquete `unmarked` de R, comparado por AIC con un modelo de ocupación constante, más una regresión logística simple como exploración.
 
 ## 3. Estructura del repositorio
 
@@ -26,21 +34,24 @@ Este proyecto se basa en mi tesis de magíster, que estudia la presencia/ausenci
 .
 ├── README.md
 ├── index.qmd                    # documento principal (sitio web con los resultados)
+├── references.bib               # bibliografía
 ├── _quarto.yml                  # configuración del sitio Quarto
+├── styles.css                   # estilos del sitio
 ├── analisis_vison_tesis.Rproj   # proyecto de RStudio
+├── renv.lock, renv/             # entorno reproducible de paquetes
 ├── data/
-│   ├── raw/                     # datos originales (simulados)
-│   ├── intermedio/              # productos intermedios
-│   ├── clean/                   # datos limpios, generados por los scripts
-│   └── simulation/              # insumos de la simulación
+│   ├── raw/                     # datos de entrada (capas DGA reales; centros y muestreo simulados)
+│   │   └── espacial/            # comunas, subsubcuencas, red hídrica, lagos, poblados
+│   ├── intermedio/              # productos intermedios (capas base, diseño de muestreo)
+│   ├── clean/                   # datos limpios y registro de limpieza
+│   ├── simulacion/              # parámetros y estado verdadero de la simulación
+│   └── resultados/              # tablas de resultados usadas en el sitio
 ├── scripts/                     # código R, numerado en el orden de ejecución
-│   ├── 00_preparar_capas.r
-│   ├── 01_simular_centros_productivos.r
-│   ├── 02_simular_muestreo.r
-│   ├── 03_limpiar_datos.r
-│   ├── ejecutar_todo.r          # corre los scripts en orden
+│   ├── 00_ ... 11_*.R
+│   ├── ejecutar_todo.R
 │   └── funciones/               # funciones auxiliares
 ├── figures/                     # gráficos generados por el código
+│   └── iconos/                  # íconos y fotografía usados en las figuras
 ├── documentos/
 │   └── diccionario_datos.csv    # diccionario de datos
 ├── docs/                        # sitio web renderizado (generado por Quarto)
@@ -50,7 +61,7 @@ Este proyecto se basa en mi tesis de magíster, que estudia la presencia/ausenci
 ## 4. Diccionario de los datos
 
 | variable | categoria | descripcion | tipo | unidad | nivel |
-|:--------|:--------|:-----------------------------|:--------|:--------|:--------|
+|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|
 | id_registro | 1\. Identificación y diseño | Identificador único de la fila (sitio × visita × método) | entero | NA | registro |
 | id_sitio | 1\. Identificación y diseño | Identificador del sitio de muestreo | texto | NA | sitio |
 | id_transecto | 1\. Identificación y diseño | Identificador del transecto de 3 km de ribera asociado al sitio | texto | NA | sitio |
@@ -142,4 +153,48 @@ Este proyecto se basa en mi tesis de magíster, que estudia la presencia/ausenci
 
 ## 5. Resultados del estudio
 
-[https://maximilianorosales.github.io/analisis_vison_tesis/https://maximilianorosales.github.io/analisis_vison_tesis/https://maximilianorosales.github.io/analisis_vison_tesis/](https://maximilianorosales.github.io/analisis_vison_tesis/)
+[https://maximilianorosales.github.io/analisis_vison_tesis/https://maximilianorosales.github.io/analisis_vison_tesis/https://maximilianorosales.github.io/analisis_vison_tesis/](https://maximilianorosales.github.io/analisis_vison_tesis/)\
+
+## 6. Como reproducir el análisis
+
+**Requisitos**
+
+- R 4.6.1 (la versión con que se creó el entorno de `renv`).
+
+- [Quarto](https://quarto.org/) para generar el sitio web.
+
+- Una sesión de R en UTF-8, para que los nombres con tilde (Pucón, Toltén) se lean bien. En Linux o Mac: `LANG=es_CL.UTF-8`.
+
+**Pasos**
+
+1.  Clona el repositorio y abre `analisis_vison_tesis.Rproj` en RStudio (o abre R en la carpeta del proyecto).
+
+2.  Restaura los paquetes con `renv`:
+
+```         
+renv::restore()
+```
+
+3.  Ejecuta todo el flujo desde la raíz del proyecto:
+
+```         
+Rscript scripts/ejecutar_todo.R
+```
+
+## 7. Scripts
+
+| Script | Qué hace | Salida principal | Figura en el sitio |
+|:---|:---|:---|:---|
+| `00_preparar_capas.R` | Prepara las capas espaciales base | `data/intermedio/capas_base.gpkg` |  |
+| `01_simular_centros_productivos.R` | Simula pisciculturas, ganaderías y avícolas | `data/raw/centros_productivos.csv` |  |
+| `02_simular_muestreo.R` | Simula el muestreo y "ensucia" la planilla | `data/raw/vison_muestreo_raw.csv`, `data/simulacion/` |  |
+| `03_limpiar_datos.R` | Limpia la planilla y arma la tabla analizable | `data/clean/` |  |
+| `04_mapa_area_estudio.R` | Mapa del área de estudio | `figures/mapa_area_estudio.png` | 2 |
+| `05_resumen_datos.R` | Tablas resumen de la base y de la limpieza | `data/resultados/resumen_*.csv`, `detecciones_metodo.csv` |  |
+| `06_deteccion_metodo.R` | Porcentaje de detección por método | `figures/detecciones_metodo.png` | 5 |
+| `07_mapa_deteccion.R` | Mapa de detección en cámaras trampa | `figures/mapa_deteccion.png` | 3 |
+| `08_modelo_ocupacion.R` | Modelo de ocupación y comparación por AIC | `figures/ocupacion_ganaderia.png`, `data/resultados/modelo_ocupacion_*.csv` | 7 |
+| `09_glm.R` | Regresión logística simple | `data/resultados/modelo_ganaderia.csv` |  |
+| `10_deteccion_metodo_dist.R` | Detección según distancia a ganadería | `figures/deteccion_distancia_ganaderia.png` | 6 |
+| `11_heatmap_metodo_dist.R` | Mapa de calor de historias de detección | `figures/heatmap_deteccion.png` | 4 |
+| `ejecutar_todo.R` | Corre los pasos anteriores y renderiza el sitio |  |  |
