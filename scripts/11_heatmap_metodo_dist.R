@@ -1,5 +1,5 @@
 # =============================================================================
-# 10_heatmap_deteccion.R
+# 11_heatmap_deteccion.R
 # Mapa de calor de historias de detección (datos SIMULADOS).
 # Una celda por registro: sitio x visita x método (50 x 4 x 4 = 800).
 # Los sitios van ordenados por distancia al predio ganadero más cercano.
@@ -48,7 +48,7 @@ celdas <- limpio |>
 
 colores <- c("Detectado"    = "#009E73",
              "No detectado" = "grey85",
-             "Sin dato"     = "white")
+             "Sin dato"     = "#FFF3C4")
 
 fig <- ggplot(celdas, aes(n_visita, id_sitio, fill = estado)) +
   geom_tile(colour = "grey70", linewidth = 0.2) +
