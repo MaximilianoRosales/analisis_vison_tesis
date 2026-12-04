@@ -124,6 +124,14 @@ Flujo de trabajo, desde los datos crudos hasta la tabla analizable:
 2.  Simulación de centros productivos (`01_simular_centros_productivos.R`)
 3.  Simulación del muestreo (`02_simular_muestreo.R`)
 4.  Limpieza de datos (`03_limpiar_datos.R`)
+5.  Area de estudio (`04_mapa_area_estudio.R`)
+6.  Resumen de los datos (`05_resumen_datos.R`)
+7.  Detección según método (`06_deteccion_metodo.R`)
+8.  Mapa de detección de cámaras trampa (`07_mapa_deteccion.R`)
+9.  Modelo de ocupación (`08_modelo_ocupacion.R`)
+10. GLM (`09_glm.R`)
+11. Detección de cámaras trampa según distancia (`10_deteccion_metodo_dist.R`)
+12. Heatmap de detección de visón según distancia y método (`11_heatmap_metodo_dist.R`)
 
 ## Contenido de la base
 
