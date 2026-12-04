@@ -23,7 +23,23 @@ suppressPackageStartupMessages({
   library(ggplot2)
   library(unmarked)
 })
-
+# --- Criterios gráficos comunes (mismo bloque en todos los scripts) ----------
+pal <- c(
+  deteccion     = "#009E73",
+  sin_deteccion = "grey85",
+  ganaderia     = "#D55E00",
+  piscicultura  = "#CC79A7",
+  avicola       = "#E69F00",
+  agua          = "#5DADE2",
+  lago          = "#AED6F1",
+  sitio         = "#1B1B1B"
+)
+theme_set(
+  theme_minimal(base_size = 11) +
+    theme(plot.title       = element_text(face = "bold"),
+          plot.caption     = element_text(colour = "grey30", hjust = 0),
+          panel.grid.minor = element_blank())
+)
 dir.create("figures", showWarnings = FALSE)
 dir.create("data/resultados", showWarnings = FALSE, recursive = TRUE)
 
@@ -85,9 +101,9 @@ aic <- fitList("Ocupación constante" = m_nulo,
   modSel() |>
   (\(x) x@Full)() |>
   as_tibble(rownames = "modelo") |>
-  mutate(modelo = recode(modelo,
-                         "1" = "Ocupación constante",
-                         "2" = "Ocupación ~ distancia a ganadería")) |>
+  mutate(modelo = if_else(nPars == 3,
+                          "Ocupación constante",
+                          "Ocupación ~ distancia a ganadería")) |>
   select(modelo, nPars, AIC, delta, AICwt) |>
   mutate(across(where(is.numeric), \(x) round(x, 3)))
 write_csv(aic, "data/resultados/modelo_ocupacion_aic.csv")
@@ -117,14 +133,21 @@ pred <- predict(m_dist, type = "state", newdata = nd) |>
   bind_cols(nd)
 
 fig <- ggplot(pred, aes(dist_gan_km, Predicted)) +
-  geom_ribbon(aes(ymin = lower, ymax = upper), fill = "#009E73", alpha = 0.18) +
-  geom_line(colour = "#56B4E9", linewidth = 1) +
+  geom_ribbon(aes(ymin = lower, ymax = upper),
+              fill = pal[["deteccion"]], alpha = 0.18) +
+  geom_line(colour = pal[["deteccion"]], linewidth = 1) +
+  # Marcas con la distancia de cada sitio: muestran dónde hay datos
+  geom_rug(data = sitio, aes(x = dist_gan_km), inherit.aes = FALSE,
+           sides = "b", colour = "grey30", alpha = 0.5) +
   scale_y_continuous(limits = c(0, 1), labels = scales::percent_format(accuracy = 1)) +
   labs(x = "Distancia al predio ganadero más cercano (km)",
        y = "Probabilidad de ocupación (ψ)",
-       title = "Ocupación de visón según distancia a ganadería") +
-  theme_minimal(base_size = 12) +
-  theme(plot.title = element_text(face = "bold"))
+       title = "Ocupación de visón según distancia a ganadería",
+       caption = paste0("Línea: ocupación predicha; banda: IC 95 %. ",
+                        "Marcas inferiores: sitios de muestreo."))
+
+ggsave("figures/ocupacion_ganaderia.png", fig, width = 7.5, height = 4.5,
+       dpi = 300, bg = "white", device = ragg::agg_png)
 
 ggsave("figures/ocupacion_ganaderia.png", fig, width = 7.5, height = 4.5,
        dpi = 300, bg = "white", device = ragg::agg_png)
