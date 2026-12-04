@@ -186,7 +186,7 @@ La @fig-deteccion muestra, para cada cámara trampa, si registró visón. En `r 
 
 ## Exploración de los datos
 
-Primero se muestran todos los registros de la base (@fig-heatmap). Cada celda es un registro de un sitio en una visita, y los sitios están ordenados desde el más cercano al más lejano de un predio ganadero. Cada columna representa una visita y cada fila, un sitio. 
+Primero se muestran todos los registros de la base (@fig-heatmap). Cada celda es un registro de un sitio en una visita, y los sitios están ordenados desde el más cercano al más lejano de un predio ganadero. Cada columna representa una visita y cada fila, un sitio.
 
 ![Historias de detección de visón por método. Cada fila es un sitio, ordenado de más cerca (arriba) a más lejos (abajo) del predio ganadero más cercano; cada columna es una visita. Verde: detección; gris: sin detección; blanco: sin dato (en las cámaras, la visita 1 es la instalación).](figures/heatmap_deteccion.png){#fig-heatmap fig-alt="Mapa de calor con cuatro paneles, uno por método de detección: cámara trampa, huellas, fecas y avistamiento"}
 

@@ -72,7 +72,7 @@ etiquetas <- setNames(
 
 mapa <- ggplot() +
   geom_sf(data = comunas, fill = "grey95", colour = "grey55", linewidth = 0.3) +
-  geom_sf(data = area, fill = NA, colour = "grey20", linewidth = 0.6, linetype = "dashed") +
+  geom_sf(data = area, fill = NA, colour = "grey20", linewidth = 0.6, linetype = "solid") +
   geom_sf(data = lagos, fill = col_agua, colour = col_agua, alpha = 0.6) +
   geom_sf(data = rios, colour = col_agua, linewidth = 0.25, alpha = 0.8) +
   # Íconos de los centros en el mapa
@@ -96,7 +96,8 @@ mapa <- ggplot() +
        caption = "Proyección UTM huso 19S (EPSG:32719). Fuente de capas base: DGA, chilemapas.") +
   theme_minimal(base_size = 11) +
   theme(panel.grid = element_line(colour = "grey90", linewidth = 0.2),
-        legend.position = "right",
+        legend.position = "bottom",
+        legend.box = "vertical",
         legend.text = ggtext::element_markdown(size = 10),
         plot.title = element_text(face = "bold"))
 
